@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<!-- v1.0  2026-11-04  by予澄 -->
+<!-- v1.1  2026-11-19  by予澄 -->
 
 <head>
 	<meta charset="utf-8">
@@ -9,6 +9,7 @@
 	<meta name="color-scheme" content="light">
 	<title>青春长大活动筛选器</title>
 	<style>
+		/* ── 01 · 设计令牌与主题变量 ── */
 		:root {
 			text-autospace: normal;
 			--brand: #0b8f72;
@@ -32,6 +33,7 @@
 			--radius: 18px;
 		}
 
+		/* ── 02 · 基础重置与全局排版 ── */
 		* {
 			box-sizing: border-box;
 		}
@@ -73,6 +75,7 @@
 			display: none !important;
 		}
 
+		/* ── 03 · 页面容器与顶栏 ── */
 		.shell {
 			width: min(780px, 100%);
 			margin: 0 auto;
@@ -125,6 +128,7 @@
 			line-height: 1.2;
 		}
 
+		/* ── 04 · 账户标识按钮 ── */
 		.account {
 			border: 0;
 			border-radius: 999px;
@@ -139,6 +143,7 @@
 			white-space: nowrap;
 		}
 
+		/* ── 05 · 通用卡片与登录视图 ── */
 		.card {
 			background: var(--paper);
 			border: 1px solid rgba(205, 223, 217, .8);
@@ -251,7 +256,7 @@
 			border: 1px solid var(--line);
 			border-radius: 13px;
 			outline: none;
-			background: #fbfdfc;
+			background: var(--surface-soft);
 			transition: border .15s, box-shadow .15s, background .15s;
 		}
 
@@ -378,12 +383,13 @@
 			padding: 12px 13px;
 			border: 1px solid var(--line);
 			border-radius: 13px;
-			background: #fbfdfc;
+			background: var(--surface-soft);
 			outline: none;
 			font-size: 13px;
 			transition: border-color .15s, box-shadow .15s, background .15s;
 		}
 
+		/* ── 06 · 列表头部与顶部操作 ── */
 		.app-head {
 			display: flex;
 			align-items: center;
@@ -505,6 +511,7 @@
 			}
 		}
 
+		/* ── 07 · 搜索与快捷筛选栏 ── */
 		.toolbar {
 			position: sticky;
 			z-index: 8;
@@ -626,7 +633,7 @@
 			min-height: 36px;
 			padding: 0px 10px;
 			color: var(--control-text);
-			border: 1px solid #dce7e3;
+			border: 1px solid var(--line);
 			border-radius: 16px;
 			background: rgba(255, 255, 255, .9);
 			cursor: pointer;
@@ -664,6 +671,7 @@
 			text-align: center;
 		}
 
+		/* ── 08 · 结果摘要与加载状态 ── */
 		.result-strip {
 			display: flex;
 			align-items: center;
@@ -725,6 +733,7 @@
 			animation: spin .8s linear infinite;
 		}
 
+		/* ── 09 · 活动列表与生命周期分组 ── */
 		.activity-list {
 			display: grid;
 			gap: 8px;
@@ -854,6 +863,68 @@
 			white-space: nowrap;
 		}
 
+		.calendar-dialog {
+			width: min(560px, calc(100% - 20px));
+		}
+
+		.calendar-activity-summary {
+			margin: 0 0 14px;
+			color: var(--ink);
+			font-size: 14px;
+			font-weight: 650;
+			line-height: 1.55;
+			overflow-wrap: anywhere;
+		}
+
+		.calendar-trigger-grid {
+			margin-top: 7px;
+		}
+
+		.calendar-audio-warning {
+			margin: 7px 0 0;
+			color: var(--danger);
+			font-size: 11.5px;
+			line-height: 1.5;
+		}
+
+		.calendar-divider {
+			margin: 13px 0;
+			border: 0;
+			border-top: 1px solid var(--line-soft);
+		}
+
+		.calendar-trigger-grid .check-pill:has(input:disabled) {
+			opacity: .5;
+		}
+
+		.calendar-custom-option {
+			cursor: default;
+		}
+
+		.calendar-custom-option label {
+			cursor: pointer;
+		}
+
+		.calendar-custom-option input[type="number"] {
+			width: 76px;
+			min-height: 30px;
+			padding: 3px 6px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: white;
+			font: inherit;
+		}
+
+		.dialog-actions.calendar-actions {
+			grid-template-columns: 1fr;
+		}
+
+		.calendar-export-hint {
+			color: var(--muted);
+			text-align: center;
+			font-size: 11.5px;
+		}
+
 		.danger-button {
 			color: white;
 			background: #b64242;
@@ -872,6 +943,7 @@
 			padding: 0 9px 9px;
 		}
 
+		/* ── 10 · 活动卡片与摘要 ── */
 		.activity-card {
 			content-visibility: auto;
 			contain-intrinsic-size: auto 112px;
@@ -1147,6 +1219,7 @@
 			}
 		}
 
+		/* ── 11 · 活动详情与报名要求 ── */
 		.detail-grid {
 			display: grid;
 			gap: 0;
@@ -1386,8 +1459,11 @@
 			gap: 5px;
 		}
 
-		.contact-link-button {
+		.footer-action-button {
 			flex: 0 0 auto;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
 			min-height: 27px;
 			padding: 3px 8px;
 			color: #225f86;
@@ -1397,10 +1473,8 @@
 			text-decoration: none;
 			font-size: 11px;
 			font-weight: 650;
+			line-height: 1;
 			white-space: nowrap;
-		}
-
-		.official-link-button {
 			cursor: pointer;
 		}
 
@@ -1456,6 +1530,7 @@
 			overflow-wrap: anywhere;
 		}
 
+		/* ── 12 · 对话框基础与过渡动画 ── */
 		dialog {
 			width: min(520px, calc(100% - 24px));
 			max-height: min(780px, calc(100vh - 26px));
@@ -1609,6 +1684,7 @@
 			font-size: 11.5px;
 		}
 
+		/* ── 13 · 高级筛选表单控件 ── */
 		.filter-option {
 			display: flex;
 			align-items: center;
@@ -1665,7 +1741,7 @@
 			color: var(--control-text);
 			border: 1px solid var(--line);
 			border-radius: 10px;
-			background: #fbfdfc;
+			background: var(--surface-soft);
 			font-size: 12.5px;
 			font-weight: 400;
 			text-align: center;
@@ -1696,9 +1772,9 @@
 			min-width: 0;
 			padding: 6px 2px;
 			color: var(--control-text);
-			border: 1px solid #dce7e3;
+			border: 1px solid var(--line);
 			border-radius: 10px;
-			background: #fbfdfc;
+			background: var(--surface-soft);
 			cursor: pointer;
 			font-size: 13px;
 			font-weight: 400;
@@ -1743,7 +1819,7 @@
 			margin-top: 5px;
 			padding: 0 10px;
 			color: var(--ink);
-			border: 1px solid #dce7e3;
+			border: 1px solid var(--line);
 			border-radius: 10px;
 			background: var(--surface-soft);
 			outline: none;
@@ -1757,7 +1833,7 @@
 			height: 42px;
 			padding: 0 10px;
 			color: var(--ink);
-			border: 1px solid #dce7e3;
+			border: 1px solid var(--line);
 			border-radius: 10px;
 			background: var(--surface-soft);
 			outline: none;
@@ -1828,9 +1904,9 @@
 			max-width: 100%;
 			padding: 7px 9px;
 			color: var(--control-text);
-			border: 1px solid #dce7e3;
+			border: 1px solid var(--line);
 			border-radius: 10px;
-			background: #fbfdfc;
+			background: var(--surface-soft);
 			font-size: 12px;
 			cursor: pointer;
 			overflow-wrap: anywhere;
@@ -1938,6 +2014,7 @@
 			padding: 0 10px 10px;
 		}
 
+		/* ── 14 · 个人日历面板 ── */
 		.ics-actions {
 			display: flex;
 			flex-wrap: wrap;
@@ -1995,6 +2072,52 @@
 			overflow-wrap: anywhere;
 		}
 
+		.filter-help-row {
+			display: flex;
+			align-items: flex-start;
+			gap: 5px;
+		}
+
+		.dictionary-help-button {
+			width: 18px;
+			height: 18px;
+			flex: 0 0 18px;
+			display: grid;
+			place-items: center;
+			margin-top: 7px;
+			padding: 0;
+			color: var(--brand-deep);
+			border: 1px solid var(--line);
+			border-radius: 50%;
+			background: var(--surface-soft);
+			cursor: pointer;
+			font-size: 11px;
+			font-weight: 750;
+			line-height: 1;
+		}
+
+		.dictionary-tooltip {
+			position: fixed;
+			inset: auto;
+			z-index: 10000;
+			width: min(420px, calc(100vw - 24px));
+			max-height: 50vh;
+			overflow-y: auto;
+			padding: 11px 13px;
+			margin: 0;
+			color: var(--ink);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			background: white;
+			box-shadow: 0 14px 38px rgba(15, 38, 31, .22);
+			font-size: 12px;
+			line-height: 1.7;
+			overflow-wrap: anywhere;
+			overscroll-behavior: contain;
+			touch-action: pan-y;
+			-webkit-overflow-scrolling: touch;
+		}
+
 		.dialog-actions,
 		.attachment-actions {
 			display: grid;
@@ -2012,6 +2135,19 @@
 		.attachment-dialog {
 			width: min(920px, calc(100% - 18px));
 			height: min(82vh, 760px);
+		}
+
+		.attachment-dialog.document-preview {
+			height: auto !important;
+			min-height: 0;
+			top: 50%;
+			bottom: auto;
+			margin: 0 auto;
+			transform: translateY(-50%);
+		}
+
+		.attachment-dialog.document-preview .attachment-preview {
+			display: none !important;
 		}
 
 		.attachment-dialog[open] {
@@ -2038,7 +2174,7 @@
 		}
 
 		.attachment-preview [hidden] {
-			display: none;
+			display: none !important;
 		}
 
 		.attachment-actions button,
@@ -2059,6 +2195,7 @@
 			font-weight: 700;
 		}
 
+		/* ── 15 · 轻提示与回到顶部 ── */
 		.toast {
 			position: fixed;
 			z-index: 99;
@@ -2105,6 +2242,7 @@
 			cursor: pointer;
 		}
 
+		/* ── 16 · 响应式 · 移动端 ── */
 		@media (max-width: 480px) {
 			.shell {
 				padding-left: 12px;
@@ -2203,6 +2341,7 @@
 
 <body>
 	<div class="shell">
+		<!-- 顶部栏 -->
 		<header class="topbar">
 			<div class="brand">
 				<div class="brand-mark" aria-hidden="true">
@@ -2221,6 +2360,7 @@
 			<button id="accountButton" class="account" type="button" title="未登录，当前使用本地数据">本地</button>
 		</header>
 
+		<!-- 登录视图 -->
 		<main id="loginView">
 			<div class="login-wrap">
 				<section class="card login-card" aria-labelledby="loginTitle">
@@ -2284,6 +2424,7 @@
 			</div>
 		</main>
 
+		<!-- 应用主视图 · 工具栏 / 列表 / 版本 -->
 		<main id="appView" hidden>
 			<div class="app-head">
 				<div style="
@@ -2393,13 +2534,19 @@
 				<span id="detailProgress"></span>
 			</div>
 			<section id="activityList" class="activity-list" aria-live="polite" aria-label="活动列表"></section>
-			<p class="app-version">v1.0<span style="margin-left: 1em;"></span>2026-11-04<span
-					style="margin-left: 1em;"></span>网页由AI开发<span style="margin-left: 1em;"></span>by予澄</p>
+			<p class="app-version">v1.1<span style="margin-left: 1em;"></span>2026年11月19日<span
+					style="margin-left: 1em;"></span>网页由AI开发<span style="margin-left: 1em;"></span>by予澄<br><a
+					href="https://docs.qq.com/doc/DYVdJUnhLbmRDcnpn" style="color: #29298f;">腾讯文档</a><span
+					style="margin: 0.5em;">
+					|</span>
+				<a href="https://github.com/Yucheng0317/CHU_9xueqi" style="color: #29298f;">Github</a>
+			</p>
 		</main>
 	</div>
 
 	<button id="backToTopButton" class="back-to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>↑</button>
 
+	<!-- 高级筛选对话框 -->
 	<dialog id="filterDialog" aria-labelledby="filterTitle">
 		<div class="dialog-head">
 			<h3 id="filterTitle">高级筛选</h3>
@@ -2424,9 +2571,10 @@
 			<h4 class="filter-heading">活动状态</h4>
 			<select id="filterStatus" class="filter-select">
 				<option value="all">全部状态</option>
+				<option value="pendingEnroll">待报名</option>
 				<option value="open">报名中</option>
 				<option value="upcoming">待开始</option>
-				<option value="notStarted">未开始（报名中/待开始）</option>
+				<option value="notStarted">未开始（待报名/报名中/待开始）</option>
 				<option value="ongoing">进行中</option>
 				<option value="ended">已结束</option>
 				<option value="other">其他状态</option>
@@ -2467,11 +2615,22 @@
 				<label class="check-pill"><input type="radio" name="attendanceFilter" value="signout">签退</label>
 				<label class="check-pill"><input type="radio" name="attendanceFilter" value="both">签到+签退</label>
 			</div>
-			<strong class="filter-label" style="margin-top:12px">补录活动</strong>
-			<div class="check-grid">
-				<label class="check-pill"><input type="radio" name="supplementFilter" value="any" checked>不限</label>
-				<label class="check-pill"><input type="radio" name="supplementFilter" value="yes">是</label>
-				<label class="check-pill"><input type="radio" name="supplementFilter" value="no">否</label>
+			<h4 class="filter-heading">类别</h4>
+			<div class="check-grid" role="radiogroup" aria-label="类别筛选方式">
+				<label class="check-pill"><input type="radio" name="textCategoryMode" value="only" checked>只看</label>
+				<label class="check-pill"><input type="radio" name="textCategoryMode" value="exclude">不看</label>
+			</div>
+			<div class="check-grid" style="margin-top:7px">
+				<label class="check-pill"><input type="checkbox" name="textCategoryFilter" value="supplement">补录</label>
+				<label class="check-pill"><input type="checkbox" name="textCategoryFilter"
+						value="competition">比赛</label>
+				<label class="check-pill"><input type="checkbox" name="textCategoryFilter" value="lecture">讲座</label>
+				<label class="check-pill"><input type="checkbox" name="textCategoryFilter" value="collection">征集</label>
+			</div>
+			<div class="filter-help-row">
+				<p class="filter-help">类别基于预设关键词，可能不准确，推荐人工确认。</p>
+				<button class="dictionary-help-button" data-dictionary-tip="category" type="button" aria-label="查看类别词典"
+					aria-expanded="false">?</button>
 			</div>
 
 			<h4 class="filter-heading">报名限制</h4>
@@ -2509,12 +2668,16 @@
 			<div id="categoryOptions" class="check-grid"></div>
 
 			<h4 class="filter-heading">校区与场地</h4>
-			<p class="filter-help">校区识别基于预设关键词，可能不准确，推荐人工确认。</p>
 			<div class="check-grid">
 				<label class="check-pill"><input type="checkbox" name="campusFilter" value="north">北校区</label>
 				<label class="check-pill"><input type="checkbox" name="campusFilter" value="south">南校区</label>
 				<label class="check-pill"><input type="checkbox" name="campusFilter" value="online">线上</label>
 				<label class="check-pill"><input type="checkbox" name="campusFilter" value="other">其他 / 待定</label>
+			</div>
+			<div class="filter-help-row">
+				<p class="filter-help">校区识别基于预设关键词，可能不准确，推荐人工确认。</p>
+				<button class="dictionary-help-button" data-dictionary-tip="campus" type="button" aria-label="查看校区词典"
+					aria-expanded="false">?</button>
 			</div>
 
 			<h4 class="filter-heading">积分</h4>
@@ -2562,11 +2725,13 @@
 					<label class="check-pill"><input type="radio" name="durationFilter" value="any" checked>不限</label>
 					<label class="check-pill"><input type="radio" name="durationFilter" value="under1">&lt;1h</label>
 					<label class="check-pill"><input type="radio" name="durationFilter" value="oneToTwo">1–2h</label>
-					<label class="check-pill"><input type="radio" name="durationFilter" value="twoToThree">2–3h</label>
+					<label class="check-pill"><input type="radio" name="durationFilter" value="twoToFour">2–4h</label>
 				</div>
 				<div class="check-grid" style="margin-top:7px;align-items:center">
-					<label class="check-pill"><input type="radio" name="durationFilter" value="threeToDay">3h–1d<span class="long-activity-tag">长期</span></label>
-					<label class="check-pill"><input type="radio" name="durationFilter" value="oneDayPlus">≥1d<span class="long-activity-tag">长期</span></label>
+					<label class="check-pill"><input type="radio" name="durationFilter" value="fourToDay">4h–1d<span
+							class="long-activity-tag">长期</span></label>
+					<label class="check-pill"><input type="radio" name="durationFilter" value="oneDayPlus">≥1d<span
+							class="long-activity-tag">长期</span></label>
 
 				</div>
 			</div>
@@ -2594,13 +2759,15 @@
 			<button id="resetFilterButton" class="secondary-button" type="button">重置</button>
 			<button id="applyFilterButton" class="primary-button" type="button">应用筛选</button>
 		</div>
+		<div id="dictionaryTooltip" class="dictionary-tooltip" role="tooltip" popover="manual" hidden></div>
 	</dialog>
 
+	<!-- 已结束活动对话框 -->
 	<dialog id="endedDialog" class="ended-dialog" aria-labelledby="endedDialogTitle">
 		<div class="dialog-head">
 			<h3 id="endedDialogTitle">已结束活动</h3>
 			<div class="dialog-head-actions">
-				<button id="clearExpiredButton" class="clear-expired-button" type="button">清除过期活动</button>
+				<button id="clearExpiredButton" class="clear-expired-button" type="button">清理过期活动</button>
 				<button class="close-dialog" id="closeEndedButton" type="button" aria-label="关闭">×</button>
 			</div>
 		</div>
@@ -2609,12 +2776,12 @@
 
 	<dialog id="clearExpiredDialog" class="clear-expired-dialog" aria-labelledby="clearExpiredTitle">
 		<div class="dialog-head">
-			<h3 id="clearExpiredTitle">清除过期活动？</h3>
+			<h3 id="clearExpiredTitle">清理过期未报名活动？</h3>
 			<button class="close-dialog" id="closeClearExpiredButton" type="button" aria-label="关闭">×</button>
 		</div>
 		<div class="dialog-body">
 			<p class="clear-expired-copy">将清除 <strong id="clearExpiredCount">0</strong>
-				个已结束超30天的本地活动信息。此操作能释放浏览器存储空间并提升加载速度，此操作不会删除或修改您账号中的活动与报名数据。</p>
+				个结束超过14天且未报名的本地活动信息。此操作能释放浏览器存储空间并提升加载速度，此操作不会删除或修改您账号中的活动与报名数据。</p>
 			<p class="clear-expired-copy">官网可能不再提供过期历史活动信息。如您需回顾旧活动，建议先备份到本地再清除，否则可能难以找回。直接清除后不可恢复。</p>
 			<p id="clearExpiredMessage" class="form-message" role="alert"></p>
 		</div>
@@ -2625,6 +2792,51 @@
 		</div>
 	</dialog>
 
+	<!-- 日程导出对话框 -->
+	<dialog id="calendarDialog" class="calendar-dialog" aria-labelledby="calendarDialogTitle">
+		<div class="dialog-head">
+			<h3 id="calendarDialogTitle">添加该活动到日程</h3>
+			<button class="close-dialog" id="closeCalendarButton" type="button" aria-label="关闭">×</button>
+		</div>
+		<div class="dialog-body">
+			<p id="calendarActivitySummary" class="calendar-activity-summary"></p>
+			<h4 class="filter-heading">提醒</h4>
+			<div class="check-grid" role="radiogroup" aria-label="提醒方式">
+				<label class="check-pill"><input type="radio" name="calendarAlarmMode" value="none">无提醒</label>
+				<label class="check-pill"><input type="radio" name="calendarAlarmMode" value="display"
+						checked>普通提醒</label>
+				<label class="check-pill"><input type="radio" name="calendarAlarmMode" value="audio">响铃提醒</label>
+			</div>
+			<p id="calendarAudioWarning" class="calendar-audio-warning" hidden>
+				部分日历应用不支持自动启动响铃提醒。请在日历软件中手动开启。
+			</p>
+			<hr class="calendar-divider">
+			<div id="calendarTriggerGrid" class="check-grid calendar-trigger-grid">
+				<label id="calendarEnrollEventOption" class="check-pill" hidden>
+					<input id="calendarEnrollEvent" type="checkbox">活动开始报名时
+				</label>
+				<label class="check-pill"><input type="checkbox" name="calendarTrigger" value="0" checked>开始时</label>
+				<label class="check-pill"><input type="checkbox" name="calendarTrigger" value="10">10min前</label>
+				<label class="check-pill"><input type="checkbox" name="calendarTrigger" value="30">30min前</label>
+				<label class="check-pill"><input type="checkbox" name="calendarTrigger" value="60">1h前</label>
+				<label class="check-pill"><input type="checkbox" name="calendarTrigger" value="120">2h前</label>
+				<div class="check-pill calendar-custom-option">
+					<input id="calendarCustomEnabled" type="checkbox">
+					<label for="calendarCustomEnabled">自定义</label>
+					<input id="calendarCustomMinutes" type="number" min="1" max="525600" step="1" inputmode="numeric"
+						placeholder="分钟" disabled>
+					<span>分钟前</span>
+				</div>
+			</div>
+			<p id="calendarMessage" class="form-message" role="alert"></p>
+		</div>
+		<div class="dialog-actions calendar-actions">
+			<button id="exportCalendarButton" class="primary-button" type="button">导出为日程</button>
+			<small class="calendar-export-hint">将导出为.ics文件，请在下载后点击文件，并选择日历应用导入。</small>
+		</div>
+	</dialog>
+
+	<!-- 官网页面选择对话框 -->
 	<dialog id="officialDialog" class="official-dialog" aria-labelledby="officialDialogTitle">
 		<div class="dialog-head">
 			<h3 id="officialDialogTitle">选择官网页面</h3>
@@ -2633,6 +2845,7 @@
 		<div id="officialOptions" class="dialog-body official-options"></div>
 	</dialog>
 
+	<!-- 附件预览对话框 -->
 	<dialog id="attachmentDialog" class="attachment-dialog" aria-labelledby="attachmentDialogTitle">
 		<div class="dialog-head">
 			<h3 id="attachmentDialogTitle">附件预览</h3>
@@ -2649,40 +2862,67 @@
 		</div>
 	</dialog>
 
+	<!-- 轻提示 -->
 	<div id="toast" class="toast" role="status"></div>
 
 	<noscript>
 		<p style="padding:20px;text-align:center">此工具需要启用JavaScript。</p>
 	</noscript>
 
-	<!-- 校区地址配置 -->
+	<!-- 活动文本识别词典 -->
 	<script>
-		window.CAMPUS_ADDRESS_RULES = {
-			north: {
-				address: [
-					"北校区", "渭水",
-					"wm", "wh", "wx", "wt", "鸿远", "明远", "修远",
-					"鸿渐", "鸿翔", "朝晖", "交通馆", "建筑馆", "滋兰", "树蕙", "天行健",
-					"12号楼", "21号楼",
-					"汽车学院", "能电学院", "具身智能学院",
-					"西区", "东区",
-					"现代工程训练中心", "文化艺术中心", "大学生艺术活动中心", "大学生活动中心"
-				],
-				title: ["北校区", "渭水"],
-				addressPatterns: []
-			},
-			south: {
-				address: [
-					"南校区", "本部",
-					"北院", "东院", "西院", "南院",
-					"雁博"],
-				title: ["南校区", "本部"],
-				addressPatterns: ["b\\d{3}(?!\\d)"]
+		window.ACTIVITY_TEXT_RULES = {
+			campus: {
+				north: {
+					address: [
+						"北校区", "渭水",
+						"wm", "wh", "wx", "wt", "鸿远", "明远", "修远",
+						"鸿渐", "鸿翔", "弘毅", "厚德", "乾健", "明德", "朝晖", "逸夫", "攀岩",
+						"滋兰", "树蕙", "树惠", "天行健", "小食空", "采芹",
+						"公路学院", "汽车学院", "能源与电气工程学院", "能电学院", "具身智能学院", "体育系", "机器人学院", "信息工程学院", "信息学院", "地质工程与测绘学院", "地测学院", "地球科学与资源学院", "土木工程与智能建造学院", "土木学院", "水利与环境学院", "水环学院", "建筑学院", "材料科学与工程学院", "材料学院", "运输工程学院", "运输学院", "土地工程学院", "土地学院", "能源与电气工程学院", "能电学院", "外国语学院", "交通学院",
+						"西区", "东区",
+						"致远大厦", "建工大楼", "汽车试验场", "北辰楼", "交通馆", "建筑馆", "师生服务大厅", "现代工程训练中心",
+						"文化艺术中心", "艺术文化中心", "艺术活动中心", "大学生活动中心", "艺术文化活动中心", "大活",
+						"艺术工坊", "骑行社", "朱雀幼儿园"
+					],
+					title: ["北校区", "渭水"],
+					addressPatterns: []
+				},
+				south: {
+					address: [
+						"南校区", "本部", "雁塔校区", "小寨校区",
+						"北院", "东院", "西院", "南院",
+						"雁博", "伯声", "翠华",
+						"交通科技大厦", "基础楼",
+						"经济与管理学院", "经管", "人文学院", "理学院", "机械工程与智能装备学院", "机械学院", "马克思主义学院", "马院", "数据科学与人工智能", "数智院", "数智学院"
+					],
+					title: ["南校区", "本部"],
+					addressPatterns: ["b\\d{3}(?!\\d)"]
+				}
 			},
 			online: {
-				address: ["线上", "直播", "在线"],
+				address: ["线上", "直播", "在线", "公众号", "网上", "问卷"],
 				title: ["线上"],
 				addressPatterns: []
+			},
+			supplement: {
+				keywords: ["补录", "补登"]
+			},
+			competition: {
+				title: ["赛"]
+			},
+			collection: {
+				title: ["征集", "征文"]
+			},
+			lecture: {
+				title: ["讲座", "讲堂", "宣讲"]
+			},
+			group: {
+				linkKeys: ["group_code", "groupUin", "uin", "gc"],
+				triggerWords: ["群"],
+				numberMinLength: 5,
+				numberMaxLength: 12,
+				maxTriggerDistance: 12
 			}
 		};
 	</script>
@@ -2703,11 +2943,34 @@
 		const ICS_CACHE_KEY = "ca-activity-filter-ics-v1";
 		const CACHE_TTL = 10 * 60 * 1000;
 		const UPDATE_INTERVAL = 60 * 60 * 1000;
-		const EXPIRED_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-		const CAMPUS_ADDRESS_RULES = window.CAMPUS_ADDRESS_RULES;
-		if (!CAMPUS_ADDRESS_RULES?.north || !CAMPUS_ADDRESS_RULES?.south) {
-			throw new Error("校区地址词典配置无效");
-		}
+		const EXPIRED_RETENTION_MS = 14 * 24 * 60 * 60 * 1000;
+		const TEXT_RULES = window.ACTIVITY_TEXT_RULES;
+		if (
+			!TEXT_RULES?.campus?.north ||
+			!TEXT_RULES?.campus?.south ||
+			!TEXT_RULES?.online ||
+			!TEXT_RULES?.supplement?.keywords?.length ||
+			!TEXT_RULES?.competition ||
+			!TEXT_RULES?.collection ||
+			!TEXT_RULES?.lecture ||
+			!TEXT_RULES?.group?.linkKeys?.length ||
+			!TEXT_RULES?.group?.triggerWords?.length
+		) throw new Error("活动文本词典配置无效");
+		const CAMPUS_ADDRESS_RULES = { ...TEXT_RULES.campus, online: TEXT_RULES.online };
+		const TEXT_CATEGORY_OPTIONS = [
+			{ value: "supplement", label: "补录", rules: TEXT_RULES.supplement },
+			{ value: "competition", label: "比赛", rules: TEXT_RULES.competition },
+			{ value: "lecture", label: "讲座", rules: TEXT_RULES.lecture },
+			{ value: "collection", label: "征集", rules: TEXT_RULES.collection }
+		];
+		const GROUP_RULES = TEXT_RULES.group;
+		const GROUP_NUMBER_PATTERN = `\\d{${GROUP_RULES.numberMinLength},${GROUP_RULES.numberMaxLength}}`;
+		const GROUP_KEYS_PATTERN = GROUP_RULES.linkKeys.map(escapeTextPattern).join("|");
+		const GROUP_WORDS_PATTERN = GROUP_RULES.triggerWords.map(escapeTextPattern).join("|");
+		const GROUP_NUMBER_PATTERNS = [
+			new RegExp(`[?&](?:${GROUP_KEYS_PATTERN})=(${GROUP_NUMBER_PATTERN})`, "i"),
+			new RegExp(`(?:${GROUP_WORDS_PATTERN})[^\\d]{0,${GROUP_RULES.maxTriggerDistance}}(${GROUP_NUMBER_PATTERN})`, "i")
+		];
 		const CAMPUS_ADDRESS_PATTERNS = Object.fromEntries(
 			Object.entries(CAMPUS_ADDRESS_RULES).map(([group, rules]) => [
 				group,
@@ -2722,6 +2985,7 @@
 		};
 		const STATUS_LABELS = {
 			all: "全部状态",
+			pendingEnroll: "待报名",
 			open: "报名中",
 			upcoming: "待开始",
 			notStarted: "未开始",
@@ -2736,172 +3000,14 @@
 		const DURATION_LABELS = {
 			under1: "<1h",
 			oneToTwo: "1–2h",
-			twoToThree: "2–3h",
-			threeToDay: "3h–1d",
+			twoToFour: "2–4h",
+			fourToDay: "4h–1d",
 			oneDayPlus: "≥1d"
 		};
 		const MAX_LIST_PAGES = 20;
 
-		function defaultFilters() {
-			return {
-				keyword: "",
-				oneClick: false,
-				highPoints: false,
-				scheduleClear: false,
-				conflict: false,
-				favoritesOnly: false,
-				status: "all",
-				capacity: "all",
-				organizer: "",
-				audit: "any",
-				homework: "any",
-				attendance: "any",
-				supplement: "any",
-				eligibility: "any",
-				manualColleges: [],
-				manualGrades: [],
-				manualOrganizations: [],
-				manualGenders: [],
-				manualRestrictionMode: "match",
-				categories: [],
-				campusGroups: [],
-				points: [],
-				duration: "any",
-				sortMethod: "official",
-				sortDirection: "asc",
-				dateMode: "none",
-				dateFrom: "",
-				dateTo: "",
-				fullRange: false
-			};
-		}
 
-		const state = {
-			token: "",
-			activities: [],
-			detailMap: new Map(),
-			detailErrors: new Map(),
-			announcementPromises: new Map(),
-			announcementErrors: new Map(),
-			departmentMap: new Map(),
-			conflictMap: new Map(),
-			conflictSignature: "",
-			favoriteIds: new Set(),
-			newIds: new Set(),
-			openIds: new Set(),
-			scrollTargetId: "",
-			scrollTargetUntil: 0,
-			scrollTargetClamped: false,
-			scheduleEvents: [],
-			scheduleFileName: "",
-			isLogin: false,
-			loading: false,
-			loadingDetails: false,
-			ongoingOpen: true,
-			longOpen: true,
-			lastUpdateAt: 0,
-			loadEpoch: 0,
-			loadPhase: "complete",
-			initialLoadIds: new Set(),
-			user: null,
-			searchScope: "full",
-			filters: defaultFilters()
-		};
-
-		state.favoriteIds = loadFavoriteIds();
-		let authRecoveryPromise = null;
-
-		const $ = (id) => document.getElementById(id);
-		const elements = {
-			loginView: $("loginView"),
-			appView: $("appView"),
-			loginForm: $("loginForm"),
-			accountInput: $("accountInput"),
-			passwordInput: $("passwordInput"),
-			togglePassword: $("togglePassword"),
-			rememberLogin: $("rememberLogin"),
-			loginButton: $("loginButton"),
-			loginMessage: $("loginMessage"),
-			tokenInput: $("tokenInput"),
-			tokenLoginButton: $("tokenLoginButton"),
-			accountButton: $("accountButton"),
-			welcomeLine: $("welcomeLine"),
-			importButton: $("importButton"),
-			importInput: $("importInput"),
-			exportButton: $("exportButton"),
-			refreshButton: $("refreshButton"),
-			expandAllButton: $("expandAllButton"),
-			collapseAllButton: $("collapseAllButton"),
-			searchInput: $("searchInput"),
-			searchScope: $("searchScope"),
-			clearSearch: $("clearSearch"),
-			openFilterButton: $("openFilterButton"),
-			filterCount: $("filterCount"),
-			favoriteFilterButton: $("favoriteFilterButton"),
-			favoriteCount: $("favoriteCount"),
-			scheduleClearButton: $("scheduleClearButton"),
-			loadBanner: $("loadBanner"),
-			loadText: $("loadText"),
-			activeSummary: $("activeSummary"),
-			resultCount: $("resultCount"),
-			detailProgress: $("detailProgress"),
-			activityList: $("activityList"),
-			filterDialog: $("filterDialog"),
-			endedDialog: $("endedDialog"),
-			endedDialogBody: $("endedDialogBody"),
-			closeEndedButton: $("closeEndedButton"),
-			clearExpiredButton: $("clearExpiredButton"),
-			clearExpiredDialog: $("clearExpiredDialog"),
-			clearExpiredCount: $("clearExpiredCount"),
-			clearExpiredMessage: $("clearExpiredMessage"),
-			closeClearExpiredButton: $("closeClearExpiredButton"),
-			cancelClearExpiredButton: $("cancelClearExpiredButton"),
-			backupClearExpiredButton: $("backupClearExpiredButton"),
-			directClearExpiredButton: $("directClearExpiredButton"),
-			officialDialog: $("officialDialog"),
-			officialOptions: $("officialOptions"),
-			closeOfficialButton: $("closeOfficialButton"),
-			attachmentDialog: $("attachmentDialog"),
-			attachmentDialogTitle: $("attachmentDialogTitle"),
-			attachmentImage: $("attachmentImage"),
-			attachmentFrame: $("attachmentFrame"),
-			closeAttachmentButton: $("closeAttachmentButton"),
-			closeAttachmentFooterButton: $("closeAttachmentFooterButton"),
-			downloadAttachmentButton: $("downloadAttachmentButton"),
-			closeFilterButton: $("closeFilterButton"),
-			filterOneClick: $("filterOneClick"),
-			filterConflict: $("filterConflict"),
-			filterStatus: $("filterStatus"),
-			filterOrganizer: $("filterOrganizer"),
-			manualRestrictionDetails: $("manualRestrictionDetails"),
-			collegeRestrictionOptions: $("collegeRestrictionOptions"),
-			gradeRestrictionOptions: $("gradeRestrictionOptions"),
-			organizationRestrictionOptions: $("organizationRestrictionOptions"),
-			genderRestrictionOptions: $("genderRestrictionOptions"),
-			categoryOptions: $("categoryOptions"),
-			sortMethod: $("sortMethod"),
-			sortDirection: $("sortDirection"),
-			icsStatus: $("icsStatus"),
-			icsImportButton: $("icsImportButton"),
-			icsClearButton: $("icsClearButton"),
-			icsInput: $("icsInput"),
-			filterFullRange: $("filterFullRange"),
-			quickDateOptions: $("quickDateOptions"),
-			dateFrom: $("dateFrom"),
-			dateTo: $("dateTo"),
-			filterMessage: $("filterMessage"),
-			resetFilterButton: $("resetFilterButton"),
-			applyFilterButton: $("applyFilterButton"),
-			backToTopButton: $("backToTopButton"),
-			toast: $("toast")
-		};
-
-		let toastTimer = 0;
-		let searchTimer = 0;
-		let autoUpdateTimer = 0;
-		let lastAutoUpdateAttemptAt = 0;
-		let lastManualRefreshAt = 0;
-		let autoUpdateEnabled = false;
+		/* ── 基础工具 · 文本与转义 ── */
 
 		function escapeHtml(value) {
 			return String(value ?? "")
@@ -3008,6 +3114,10 @@
 			return String(value ?? "").replace(/\s+/g, "").toLowerCase();
 		}
 
+		function escapeTextPattern(value) {
+			return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+		}
+
 		function compactText(value) {
 			return String(value ?? "").replace(/\u00a0/g, " ").trim();
 		}
@@ -3042,41 +3152,31 @@
 			return Number.isFinite(number) ? number : fallback;
 		}
 
-		function loadFavoriteIds() {
+		async function copyText(value) {
 			try {
-				const stored = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
-				return new Set(Array.isArray(stored) ? stored.map(String) : []);
+				await navigator.clipboard.writeText(value);
 			} catch {
-				return new Set();
+				const textArea = document.createElement("textarea");
+				textArea.value = value;
+				textArea.setAttribute("readonly", "");
+				textArea.style.position = "fixed";
+				textArea.style.opacity = "0";
+				document.body.appendChild(textArea);
+				textArea.select();
+				document.execCommand("copy");
+				textArea.remove();
 			}
 		}
 
-		function saveFavoriteIds() {
-			try {
-				localStorage.setItem(FAVORITES_KEY, JSON.stringify([...state.favoriteIds]));
-			} catch {
-				toast("浏览器无法保存收藏");
-			}
+		function toast(message) {
+			window.clearTimeout(toastTimer);
+			elements.toast.textContent = message;
+			elements.toast.classList.add("show");
+			toastTimer = window.setTimeout(() => elements.toast.classList.remove("show"), 2200);
 		}
 
-		function renderPreservingScroll() {
-			const left = window.scrollX;
-			const top = window.scrollY;
-			render();
-			window.scrollTo(left, top);
-			requestAnimationFrame(() => window.scrollTo(left, top));
-		}
 
-		function toggleFavorite(activityId) {
-			const id = String(activityId);
-			if (state.favoriteIds.has(id)) {
-				state.favoriteIds.delete(id);
-			} else {
-				state.favoriteIds.add(id);
-			}
-			saveFavoriteIds();
-			renderPreservingScroll();
-		}
+		/* ── 基础工具 · 日期与时间 ── */
 
 		function pad(value) {
 			return String(value).padStart(2, "0");
@@ -3107,11 +3207,6 @@
 			const date = parseDate(value);
 			return date ? dateInputValue(date) : "";
 		}
-
-		const SPACER_HTML = '<span class="sp"></span>';
-		const DATE_TIME_GAP = ` ${SPACER_HTML}`;
-		const DATE_RANGE_GAP = ` ${SPACER_HTML}~ ${SPACER_HTML}`;
-		const DATE_TO_GAP = " 至 ";
 
 		function formatDate(value, fallback = "暂无", includeYear = false) {
 			const date = parseDate(value);
@@ -3187,6 +3282,9 @@
 			return `${includeStartYear ? start : start.slice(5)}${DATE_TO_GAP}${includeEndYear ? end : end.slice(5)}`;
 		}
 
+
+		/* ── 个人日历 · ICS 解析与冲突 ── */
+
 		function unfoldIcsLines(text) {
 			return String(text).replace(/\r?\n[ \t]/g, "").split(/\r?\n/);
 		}
@@ -3247,8 +3345,6 @@
 				second: Number(match[6] || 0)
 			};
 		}
-
-		const icsDateFormatters = new Map();
 
 		function icsWallToTimestamp(parts, zone, fixedOffset = 0) {
 			const desired = Date.UTC(
@@ -3597,6 +3693,9 @@
 			);
 		}
 
+
+		/* ── 个人日历 · 文件与界面 ── */
+
 		function updateIcsUi() {
 			const hasSchedule = state.scheduleEvents.length > 0;
 			elements.icsStatus.textContent = hasSchedule
@@ -3662,61 +3761,43 @@
 			toast("已清除个人日历");
 		}
 
-		function extractQqGroupNumber(text) {
-			const source = String(text || "");
-			const patterns = [
-				/[?&](?:group_code|groupUin|uin|gc)=(\d{5,12})/i,
-				/(?:活动群|QQ群|qq群|群号|群聊|加群|群|扣群|裙|企鹅|🐧)[^\d]{0,12}(\d{5,12})/i
-			];
-			for (const pattern of patterns) {
-				const match = pattern.exec(source);
-				if (match) return match[1];
-			}
-			return "";
-		}
 
-		function contactActionsFor(activity) {
-			const announcementText = Array.isArray(activity.announcements)
-				? activity.announcements.map((notice) => `${notice.subject || ""}\n${notice.content || ""}`).join("\n")
-				: "";
-			const group = extractQqGroupNumber(`${activity.introduce || ""}\n${announcementText}`);
-			return group
-				? [{
-					label: "进活动群",
-					group,
-					url: `mqqapi://card/show_pslcard?src_type=internal&version=1&uin=${encodeURIComponent(group)}&card_type=group&source=qrcode`
-				}]
-				: [];
-		}
+		/* ── 收藏、反馈与登录表单 ── */
 
-		function contactActionsHtml(activity) {
-			return contactActionsFor(activity).map((action) =>
-				`<a class="contact-link-button" href="${escapeHtml(action.url)}" data-qq-group="${escapeHtml(action.group)}" title="QQ群号：${escapeHtml(action.group)}">${escapeHtml(action.label)}</a>`
-			).join("");
-		}
-
-		async function copyText(value) {
+		function loadFavoriteIds() {
 			try {
-				await navigator.clipboard.writeText(value);
+				const stored = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+				return new Set(Array.isArray(stored) ? stored.map(String) : []);
 			} catch {
-				const textArea = document.createElement("textarea");
-				textArea.value = value;
-				textArea.setAttribute("readonly", "");
-				textArea.style.position = "fixed";
-				textArea.style.opacity = "0";
-				document.body.appendChild(textArea);
-				textArea.select();
-				document.execCommand("copy");
-				textArea.remove();
+				return new Set();
 			}
 		}
 
+		function saveFavoriteIds() {
+			try {
+				localStorage.setItem(FAVORITES_KEY, JSON.stringify([...state.favoriteIds]));
+			} catch {
+				toast("浏览器无法保存收藏");
+			}
+		}
 
-		function toast(message) {
-			window.clearTimeout(toastTimer);
-			elements.toast.textContent = message;
-			elements.toast.classList.add("show");
-			toastTimer = window.setTimeout(() => elements.toast.classList.remove("show"), 2200);
+		function renderPreservingScroll() {
+			const left = window.scrollX;
+			const top = window.scrollY;
+			render();
+			window.scrollTo(left, top);
+			requestAnimationFrame(() => window.scrollTo(left, top));
+		}
+
+		function toggleFavorite(activityId) {
+			const id = String(activityId);
+			if (state.favoriteIds.has(id)) {
+				state.favoriteIds.delete(id);
+			} else {
+				state.favoriteIds.add(id);
+			}
+			saveFavoriteIds();
+			renderPreservingScroll();
 		}
 
 		function setLoginMessage(message) {
@@ -3770,6 +3851,15 @@
 				elements.passwordInput.value = String(saved.password);
 			}
 		}
+
+		function togglePasswordVisibility() {
+			const show = elements.passwordInput.type === "password";
+			elements.passwordInput.type = show ? "text" : "password";
+			elements.togglePassword.setAttribute("aria-label", show ? "隐藏密码" : "显示密码");
+		}
+
+
+		/* ── 网络与认证 ── */
 
 		async function readResponse(response) {
 			let text;
@@ -4023,6 +4113,9 @@
 			}
 		}
 
+
+		/* ── 活动加载 · 列表与分页 ── */
+
 		async function loadActivities(force = false) {
 			if (!state.isLogin || state.loading) return;
 			const epoch = ++state.loadEpoch;
@@ -4125,9 +4218,16 @@
 				}
 				const loadedInitialIds = new Set(initialRows.map((row) => String(row.id)));
 				const remainingDetailRows = uniqueRows.filter((row) => !loadedInitialIds.has(String(row.id)));
-				if (remainingDetailRows.length) {
-					setLoading(true, `正在读取活动详情（0/${remainingDetailRows.length}）……`);
-					await loadAllDetails(remainingDetailRows, epoch, frozenIds);
+				const requestRows = detailRequestRows(remainingDetailRows, frozenIds);
+				const [newDetailRows, existingDetailRows] = splitNewAndExistingRows(requestRows, previousIds);
+				if (newDetailRows.length) {
+					setLoading(true, "正在准备活动详情……");
+					await loadAllDetails(newDetailRows, epoch, frozenIds);
+				}
+				if (existingDetailRows.length) {
+					void loadAllDetails(existingDetailRows, epoch, frozenIds, { silent: true }).catch((error) => {
+						if (error.authExpired) void handleAuthExpired();
+					});
 				}
 				if (epoch !== state.loadEpoch) return;
 				state.lastUpdateAt = Date.now();
@@ -4236,7 +4336,11 @@
 
 		function isExpiredActivity(activity) {
 			const end = parseDate(activity.endTime);
-			return Boolean(end && end.getTime() < Date.now() - EXPIRED_RETENTION_MS);
+			return Boolean(
+				!activity.registered &&
+				end &&
+				end.getTime() < Date.now() - EXPIRED_RETENTION_MS
+			);
 		}
 
 		function expiredActivityRows() {
@@ -4276,6 +4380,9 @@
 				// Organizer names may still be included directly in the activity detail.
 			}
 		}
+
+
+		/* ── 活动加载 · 详情与公告 ── */
 
 		async function fetchAnnouncements(activityId) {
 			const notices = [];
@@ -4386,7 +4493,7 @@
 				}
 			});
 			resumeExpandedScroll(id);
-			if (supplemental && (state.filters.oneClick || state.filters.supplement === "no")) {
+			if (state.filters.oneClick || state.filters.textCategories.length) {
 				renderPreservingScroll();
 			}
 		}
@@ -4402,18 +4509,37 @@
 			);
 		}
 
-		async function loadAllDetails(rows, epoch, frozenIds = new Set()) {
-			state.loadingDetails = true;
+		function detailRequestRows(rows, frozenIds) {
+			return rows.filter((row) =>
+				!frozenIds.has(String(row.id)) && !isEndedActivity(row)
+			);
+		}
+
+		function splitNewAndExistingRows(rows, previousIds) {
+			return [
+				rows.filter((row) => !previousIds.has(String(row.id))),
+				rows.filter((row) => previousIds.has(String(row.id)))
+			];
+		}
+
+		async function loadAllDetails(rows, epoch, frozenIds = new Set(), options = {}) {
+			const requestRows = detailRequestRows(rows, frozenIds);
+			if (!requestRows.length) return;
+			const silent = options.silent === true;
+			if (!silent) {
+				state.loadingDetails = true;
+				elements.loadText.textContent = `正在读取新活动详情（0/${requestRows.length}）……`;
+				elements.detailProgress.textContent = `0/${requestRows.length}新活动详情`;
+			}
 			await fetchDepartments();
 			let completed = 0;
 			let cursor = 0;
 
 			async function worker() {
-				while (cursor < rows.length) {
+				while (cursor < requestRows.length) {
 					if (epoch !== state.loadEpoch) return;
-					const row = rows[cursor++];
+					const row = requestRows[cursor++];
 					try {
-						if (frozenIds.has(String(row.id))) continue;
 						const detail = await fetchDetail(row);
 						state.detailMap.set(String(row.id), detail);
 						state.detailErrors.delete(String(row.id));
@@ -4422,20 +4548,24 @@
 						state.detailErrors.set(String(row.id), error.message || "详情加载失败");
 					} finally {
 						completed += 1;
-						if (epoch === state.loadEpoch) {
-							elements.loadText.textContent = `正在读取活动详情（${completed}/${rows.length}）……`;
-							elements.detailProgress.textContent = `${completed}/${rows.length}详情`;
-							if (completed % 3 === 0 || completed === rows.length) render();
+						if (!silent && epoch === state.loadEpoch) {
+							elements.loadText.textContent = `正在读取新活动详情（${completed}/${requestRows.length}）……`;
+							elements.detailProgress.textContent = `${completed}/${requestRows.length}新活动详情`;
+							if (completed % 3 === 0 || completed === requestRows.length) render();
 						}
 					}
 				}
 			}
 
 			const workers = Array.from(
-				{ length: Math.min(DETAIL_CONCURRENCY, rows.length) },
+				{ length: Math.min(DETAIL_CONCURRENCY, requestRows.length) },
 				() => worker()
 			);
 			await Promise.all(workers);
+			if (silent && epoch === state.loadEpoch) {
+				writeCache();
+				renderPreservingScroll();
+			}
 		}
 
 		function normalizeAnnouncements(notices) {
@@ -4512,6 +4642,9 @@
 				status: detail.status ?? row.status
 			};
 		}
+
+
+		/* ── 本地快照与缓存 ── */
 
 		function cacheSafeUser(user = {}) {
 			const fields = [
@@ -4645,25 +4778,34 @@
 			}
 		}
 
+
+		/* ── 筛选判定 · 维度规则 ── */
+
 		function namesFromList(list) {
 			return (Array.isArray(list) ? list : [])
 				.map((item) => compactText(item?.name || item))
 				.filter(Boolean);
 		}
 
-		function genderInfo(activity) {
-			const raw = activity.genderLimit;
+		function genderFlags(raw) {
 			if (raw === 0 || raw === "0" || raw === null || raw === undefined || raw === "") {
-				return { text: "不限", allowsMale: true };
+				return { unlimited: true, male: false, female: false, text: "" };
 			}
 			const text = compactText(raw);
-			if (/男/.test(text) || raw === 1 || raw === "1") {
-				return { text: text || "仅限男生", allowsMale: true };
-			}
-			if (/女/.test(text) || raw === 2 || raw === "2") {
-				return { text: text || "仅限女生", allowsMale: false };
-			}
-			return { text, allowsMale: !/女/.test(text) };
+			return {
+				unlimited: false,
+				male: raw === 1 || raw === "1" || /男/.test(text),
+				female: raw === 2 || raw === "2" || /女/.test(text),
+				text
+			};
+		}
+
+		function genderInfo(activity) {
+			const flags = genderFlags(activity.genderLimit);
+			if (flags.unlimited) return { text: "不限", allowsMale: true };
+			if (flags.male) return { text: flags.text || "仅限男生", allowsMale: true };
+			if (flags.female) return { text: flags.text || "仅限女生", allowsMale: false };
+			return { text: flags.text, allowsMale: !/女/.test(flags.text) };
 		}
 
 		function getActivityForDisplay(row) {
@@ -4705,10 +4847,29 @@
 		}
 
 		function isSupplementalActivity(activity) {
+			return matchesTextCategory(activity, TEXT_RULES.supplement);
+		}
+
+		function matchesTextCategory(activity, rules) {
+			const title = normalizeText(activity.name);
 			const announcements = Array.isArray(activity.announcements)
 				? activity.announcements.map((notice) => `${notice.subject || ""} ${notice.content || ""}`).join(" ")
 				: "";
-			return normalizeText(`${activity.name} ${activity.introduce} ${announcements}`).includes("补录");
+			const allText = normalizeText(`${activity.name} ${activity.introduce} ${announcements}`);
+			const containsAny = (source, keywords) =>
+				(Array.isArray(keywords) ? keywords : []).some((keyword) =>
+					source.includes(normalizeText(keyword))
+				);
+			return containsAny(title, rules?.title) || containsAny(allText, rules?.keywords);
+		}
+
+		function matchesSelectedTextCategories(activity) {
+			const selected = state.filters.textCategories;
+			if (!selected.length) return true;
+			const matched = TEXT_CATEGORY_OPTIONS.some((option) =>
+				selected.includes(option.value) && matchesTextCategory(activity, option.rules)
+			);
+			return state.filters.textCategoryMode === "exclude" ? !matched : matched;
 		}
 
 		function isOneClickMatch(activity) {
@@ -4744,17 +4905,13 @@
 		}
 
 		function matchesUserGender(activity) {
-			const raw = activity.genderLimit;
-			if (raw === 0 || raw === "0" || raw === null || raw === undefined || raw === "") {
-				return true;
-			}
+			const flags = genderFlags(activity.genderLimit);
+			if (flags.unlimited) return true;
 			const user = state.user || {};
 			const userNumber = Number(user.gender);
 			const userText = compactText(user.gender);
-			const wantsMale = raw === 1 || raw === "1" || /男/.test(compactText(raw));
-			const wantsFemale = raw === 2 || raw === "2" || /女/.test(compactText(raw));
-			if (wantsMale) return userNumber === 1 || /男/.test(userText);
-			if (wantsFemale) return userNumber === 2 || /女/.test(userText);
+			if (flags.male) return userNumber === 1 || /男/.test(userText);
+			if (flags.female) return userNumber === 2 || /女/.test(userText);
 			return false;
 		}
 
@@ -4769,11 +4926,11 @@
 		}
 
 		function restrictionGenderLabel(activity) {
-			const raw = activity.genderLimit;
-			if (raw === 0 || raw === "0" || raw === null || raw === undefined || raw === "") return "不限";
-			if (raw === 1 || raw === "1" || /男/.test(compactText(raw))) return "男";
-			if (raw === 2 || raw === "2" || /女/.test(compactText(raw))) return "女";
-			return compactText(raw);
+			const flags = genderFlags(activity.genderLimit);
+			if (flags.unlimited) return "不限";
+			if (flags.male) return "男";
+			if (flags.female) return "女";
+			return flags.text;
 		}
 
 		function matchesManualRestrictions(activity) {
@@ -4825,6 +4982,10 @@
 
 		function lifecycleFor(activity) {
 			const status = Number(activity.status);
+			if ([4, 5, 6].includes(status)) {
+				const enrollStart = parseDate(activity.enrollStartTime);
+				if (enrollStart && enrollStart.getTime() > Date.now()) return "pendingEnroll";
+			}
 			if (status === 5) return "open";
 			if (status === 6) return "upcoming";
 			if (status === 7) return "ongoing";
@@ -4843,15 +5004,15 @@
 			const duration = end.getTime() - start.getTime();
 			if (duration < 60 * 60 * 1000) return "under1";
 			if (duration < 2 * 60 * 60 * 1000) return "oneToTwo";
-			if (duration < 3 * 60 * 60 * 1000) return "twoToThree";
-			if (duration < 24 * 60 * 60 * 1000) return "threeToDay";
+			if (duration < 4 * 60 * 60 * 1000) return "twoToFour";
+			if (duration < 24 * 60 * 60 * 1000) return "fourToDay";
 			return "oneDayPlus";
 		}
 
 		function isLongActivity(activity) {
 			const start = parseDate(activity.startTime);
 			const end = parseDate(activity.endTime);
-			return Boolean(start && end && end.getTime() - start.getTime() >= 3 * 60 * 60 * 1000);
+			return Boolean(start && end && end.getTime() - start.getTime() >= 4 * 60 * 60 * 1000);
 		}
 
 		function sortActivityItems(items) {
@@ -4897,7 +5058,7 @@
 				filters.audit !== "any" ||
 				filters.homework !== "any" ||
 				filters.attendance !== "any" ||
-				filters.supplement !== "any" ||
+				filters.textCategories.length > 0 ||
 				filters.eligibility !== "any" ||
 				filters.manualColleges.length > 0 ||
 				filters.manualGrades.length > 0 ||
@@ -4939,7 +5100,7 @@
 			if (filters.favoritesOnly && !state.favoriteIds.has(String(activity.id))) return false;
 			if (
 				filters.status === "notStarted"
-					? !["open", "upcoming"].includes(lifecycleFor(activity))
+					? !["pendingEnroll", "open", "upcoming"].includes(lifecycleFor(activity))
 					: filters.status !== "all" && lifecycleFor(activity) !== filters.status
 			) return false;
 			if (filters.capacity === "open" && !isUnfilled(activity)) return false;
@@ -4954,8 +5115,7 @@
 			if (filters.attendance === "signin" && activity.attendanceType !== 2) return false;
 			if (filters.attendance === "signout" && activity.attendanceType !== 3) return false;
 			if (filters.attendance === "both" && activity.attendanceType !== 1) return false;
-			if (filters.supplement === "yes" && !isSupplementalActivity(activity)) return false;
-			if (filters.supplement === "no" && isSupplementalActivity(activity)) return false;
+			if (!matchesSelectedTextCategories(activity)) return false;
 			if (filters.eligibility === "yes" && !isSuitableForMe(activity)) return false;
 			if (filters.eligibility === "no" && isSuitableForMe(activity)) return false;
 			if (!matchesManualRestrictions(activity)) return false;
@@ -5070,7 +5230,7 @@
 				Number(filters.audit !== "any") +
 				Number(filters.homework !== "any") +
 				Number(filters.attendance !== "any") +
-				Number(filters.supplement !== "any") +
+				Number(filters.textCategories.length > 0) +
 				Number(filters.eligibility !== "any") +
 				Number(filters.manualColleges.length > 0) +
 				Number(filters.manualGrades.length > 0) +
@@ -5082,6 +5242,9 @@
 				Number(filters.duration !== "any") +
 				Number(filters.dateMode !== "none" && Boolean(filters.dateFrom && filters.dateTo));
 		}
+
+
+		/* ── 渲染 · 列表与卡片 ── */
 
 		function render() {
 			const items = phaseItems(currentActivity(false));
@@ -5120,180 +5283,259 @@
 			}
 		}
 
-		function renderEndedDialog() {
-			const endedItems = state.activities
-				.filter((row) => isEndedActivity(row))
-				.map((row) => ({ row, activity: getActivityForDisplay(row) }));
-			elements.clearExpiredButton.disabled = !state.activities.some(isExpiredActivity);
-			const cards = renderList(endedItems, { cardsOnly: true });
-			elements.endedDialogBody.innerHTML = cards || emptyStateHtml(
-				"没有符合条件的已结束活动",
-				"当前搜索范围或筛选条件没有匹配结果"
-			);
-		}
-
-		function openEndedDialog() {
-			renderEndedDialog();
-			openDialog(elements.endedDialog);
-		}
-
-		function openDialog(dialog) {
-			if (typeof dialog.showModal === "function") dialog.showModal();
-			else dialog.setAttribute("open", "");
-		}
-
-		function closeDialogWithAnimation(dialog, afterClose) {
-			if (!dialog.open || dialog.classList.contains("closing")) return;
-			dialog.classList.add("closing");
-			window.setTimeout(() => {
-				if (typeof dialog.close === "function") dialog.close();
-				else dialog.removeAttribute("open");
-				dialog.classList.remove("closing");
-				if (afterClose) afterClose();
-			}, 100);
-		}
-
-		function closeEndedDialog() {
-			closeDialogWithAnimation(elements.endedDialog);
-		}
-
-		function openClearExpiredDialog() {
-			const expiredRows = expiredActivityRows();
-			if (!expiredRows.length) {
-				toast("没有结束超过30天的活动");
+		function renderQuickFilter() {
+			const useViewTransition =
+				document.startViewTransition &&
+				window.innerWidth > 480 &&
+				state.activities.length <= 120 &&
+				!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			if (!useViewTransition) {
+				render();
 				return;
 			}
-			elements.clearExpiredCount.textContent = String(expiredRows.length);
-			elements.clearExpiredMessage.textContent = "";
-			openDialog(elements.clearExpiredDialog);
+			document.startViewTransition(() => render());
 		}
 
-		function closeClearExpiredDialog() {
-			closeDialogWithAnimation(elements.clearExpiredDialog);
+		function renderCategoryOptions() {
+			elements.categoryOptions.innerHTML = CATEGORY_GROUPS
+				.map((category) => `
+          <label class="check-pill">
+            <input type="checkbox" name="categoryFilter" value="${escapeHtml(category)}"${state.filters.categories.includes(category) ? " checked" : ""}>
+            ${escapeHtml(category)}
+          </label>
+			`).join("");
 		}
 
-		function clearExpiredActivities() {
-			const expiredRows = expiredActivityRows();
-			const ids = new Set(expiredRows.map((row) => String(row.id)));
-			state.activities = state.activities.filter((row) => !ids.has(String(row.id)));
-			ids.forEach((id) => {
-				state.detailMap.delete(id);
-				state.detailErrors.delete(id);
-				state.announcementPromises.delete(id);
-				state.announcementErrors.delete(id);
-				state.openIds.delete(id);
-				state.favoriteIds.delete(id);
+		function dictionaryWords(rule) {
+			const words = [];
+			Object.values(rule || {}).forEach((value) => {
+				if (Array.isArray(value)) {
+					value.forEach((word) => {
+						if (word !== undefined && word !== null && String(word).trim()) {
+							words.push(String(word).trim());
+						}
+					});
+				}
 			});
-			saveFavoriteIds();
-			writeCache();
-			render();
-			renderEndedDialog();
-			closeClearExpiredDialog();
-			toast(`已清除${ids.size}个过期活动`);
+			return [...new Set(words)];
 		}
 
-		function openOfficialActivityPage(activityId, page) {
-			const paths = {
-				public: "activityShow",
-				personal: "activityShowNormal"
-			};
-			const path = paths[page];
-			if (!path) return;
-			const url = `${OFFICIAL_ACTIVITY_ROOT}${path}/${encodeURIComponent(activityId)}`;
-			window.open(url, "_blank", "noopener,noreferrer");
-			closeOfficialDialog();
+		function dictionaryTooltipHtml(type) {
+			const entries = type === "campus"
+				? [
+					["【北校区】", TEXT_RULES.campus.north],
+					["【南校区】", TEXT_RULES.campus.south],
+					["【线上】", TEXT_RULES.online]
+				]
+				: TEXT_CATEGORY_OPTIONS.map((option) => [option.label, option.rules]);
+			return entries.map(([label, rule]) => {
+				const words = dictionaryWords(rule);
+				return `${escapeHtml(label)}：${escapeHtml(words.join("、") || "暂无")}`;
+			}).join("<br>");
 		}
 
-		function openOfficialActivityDialog(activityId) {
-			const row = state.activities.find((item) => String(item.id) === String(activityId));
-			const options = [["public", "宣传页", "公开活动介绍"]];
-			if (row?.registered) {
-				options.push(["personal", "个人页", "报名与个人活动信息"]);
-			} else {
-				openOfficialActivityPage(activityId, "public");
-				return;
+		function hideDictionaryTooltip() {
+			try {
+				if (typeof elements.dictionaryTooltip.hidePopover === "function") {
+					elements.dictionaryTooltip.hidePopover();
+				}
+			} catch {
+				// The tooltip may already be closed.
 			}
-			elements.officialOptions.innerHTML = options.map(([page, title, description]) => `
-				<button class="official-choice" data-action="official-page" data-page="${page}"
-					data-id="${escapeHtml(activityId)}" type="button">
-					<strong>${title}</strong>
-					<small>${description}</small>
-				</button>`).join("");
-			openDialog(elements.officialDialog);
+			elements.dictionaryTooltip.hidden = true;
+			elements.dictionaryTooltip.innerHTML = "";
+			document.querySelectorAll("[data-dictionary-tip]").forEach((button) => {
+				button.setAttribute("aria-expanded", "false");
+			});
 		}
 
-		function closeOfficialDialog() {
-			if (!elements.officialDialog.open) return;
-			closeDialogWithAnimation(elements.officialDialog);
-		}
-
-		function openAttachmentPreview(button) {
-			const url = safeUrl(button.dataset.url);
-			if (!url) {
-				toast("附件地址无效");
-				return;
+		function toggleDictionaryTooltip(button) {
+			const type = button.dataset.dictionaryTip;
+			const wasOpen = button.getAttribute("aria-expanded") === "true";
+			hideDictionaryTooltip();
+			if (wasOpen) return;
+			elements.dictionaryTooltip.innerHTML = dictionaryTooltipHtml(type);
+			elements.dictionaryTooltip.style.visibility = "hidden";
+			elements.dictionaryTooltip.hidden = false;
+			try {
+				if (typeof elements.dictionaryTooltip.showPopover === "function") {
+					elements.dictionaryTooltip.showPopover();
+				}
+			} catch {
+				// Fall back to normal fixed positioning without the Popover API.
 			}
-			const name = button.dataset.name || "附件";
-			const isImage = /\.(?:avif|bmp|gif|jpe?g|png|svg|webp)(?:$|[?#])/i.test(url);
-			elements.attachmentDialogTitle.textContent = name;
-			elements.attachmentDialogTitle.title = name;
-			elements.attachmentFrame.hidden = isImage;
-			elements.attachmentImage.hidden = !isImage;
-			elements.attachmentFrame.src = isImage ? "about:blank" : url;
-			if (isImage) elements.attachmentImage.src = url;
-			else elements.attachmentImage.removeAttribute("src");
-			elements.downloadAttachmentButton.href = url;
-			elements.downloadAttachmentButton.download = name;
-			openDialog(elements.attachmentDialog);
+			const buttonRect = button.getBoundingClientRect();
+			const tipRect = elements.dictionaryTooltip.getBoundingClientRect();
+			const left = Math.max(12, Math.min(buttonRect.left, window.innerWidth - tipRect.width - 12));
+			let top = buttonRect.bottom + 6;
+			if (top + tipRect.height > window.innerHeight - 12) {
+				top = Math.max(12, buttonRect.top - tipRect.height - 6);
+			}
+			elements.dictionaryTooltip.style.left = `${left}px`;
+			elements.dictionaryTooltip.style.top = `${top}px`;
+			elements.dictionaryTooltip.style.visibility = "visible";
+			button.setAttribute("aria-expanded", "true");
 		}
 
-		function closeAttachmentPreview() {
-			closeDialogWithAnimation(elements.attachmentDialog, () => {
-				elements.attachmentFrame.src = "about:blank";
-				elements.attachmentImage.removeAttribute("src");
-			});
+		function renderRestrictionOptions(container, name, values, selected) {
+			container.innerHTML = values.length
+				? values.map((value) => `
+            <label class="check-pill"><input type="checkbox" name="${name}" value="${escapeHtml(value)}"${selected.includes(value) ? " checked" : ""}>${escapeHtml(value)}</label>
+          `).join("")
+				: '<span class="filter-help">暂无可选项</span>';
 		}
 
-		function expandAllActivities() {
-			const visibleIds = new Set(
-				filteredActivities().map(({ activity }) => String(activity.id))
-			);
-			elements.activityList.querySelectorAll(".ended-group").forEach((group) => {
-				group.open = true;
-			});
-			elements.activityList.querySelectorAll("details[data-activity-id]").forEach((details) => {
-				const id = details.dataset.activityId;
-				if (!visibleIds.has(id)) return;
-				details.classList.remove("no-details-transition");
-				state.openIds.add(id);
-				details.open = true;
-				hydrateCardDetails(details);
-			});
-			state.ongoingOpen = true;
-			state.longOpen = true;
-			updateBulkToggleVisibility();
-		}
-
-		function collapseAllActivities() {
-			state.openIds.clear();
-			state.ongoingOpen = false;
-			state.longOpen = false;
-			elements.activityList.querySelectorAll(".ended-group").forEach((group) => {
-				group.classList.add("no-details-transition");
-				group.open = false;
-			});
-			const openDetails = [...elements.activityList.querySelectorAll("details[data-activity-id]")]
-				.filter((details) => details.open);
-			openDetails.forEach((details, index) => {
-				if (index >= 10) details.classList.add("no-details-transition");
-				details.open = false;
-			});
-			window.setTimeout(() => {
-				elements.activityList.querySelectorAll(".no-details-transition").forEach((details) => {
-					details.classList.remove("no-details-transition");
+		function renderManualRestrictionOptions() {
+			if (state.loading && state.loadPhase !== "complete") {
+				[
+					elements.collegeRestrictionOptions,
+					elements.gradeRestrictionOptions,
+					elements.organizationRestrictionOptions,
+					elements.genderRestrictionOptions
+				].forEach((container) => {
+					container.innerHTML = '<span class="filter-help">正在加载筛选选项……</span>';
 				});
-			}, 260);
-			updateBulkToggleVisibility();
+				return;
+			}
+			const activities = currentActivity()
+				.filter(({ activity }) => !isEndedActivity(activity))
+				.map(({ activity }) => activity);
+			const values = { colleges: new Set(), grades: new Set(), organizations: new Set() };
+			activities.forEach((activity) => {
+				namesFromList(activity.collegeList).forEach((value) => values.colleges.add(value));
+				namesFromList(activity.gradeList).forEach((value) => values.grades.add(value));
+				namesFromList(activity.organizationList).forEach((value) => values.organizations.add(value));
+			});
+			const sorted = (set) => [...set].sort((first, second) => first.localeCompare(second, "zh-CN"));
+			renderRestrictionOptions(elements.collegeRestrictionOptions, "manualCollegeFilter", sorted(values.colleges), state.filters.manualColleges);
+			renderRestrictionOptions(elements.gradeRestrictionOptions, "manualGradeFilter", sorted(values.grades), state.filters.manualGrades);
+			renderRestrictionOptions(elements.organizationRestrictionOptions, "manualOrganizationFilter", sorted(values.organizations), state.filters.manualOrganizations);
+			renderRestrictionOptions(elements.genderRestrictionOptions, "manualGenderFilter", ["男", "女"], state.filters.manualGenders);
+		}
+
+		function oneClickDependenciesMatch() {
+			const filters = state.filters;
+			return (
+				filters.status === "notStarted" &&
+				filters.capacity === "unregistered" &&
+				filters.eligibility === "yes" &&
+				filters.textCategories.length === 0 &&
+				filters.duration === "any" &&
+				ONE_CLICK_CATEGORIES.every((category) => filters.categories.includes(category)) &&
+				filters.categories.length === ONE_CLICK_CATEGORIES.length &&
+				(!state.scheduleEvents.length || filters.scheduleClear)
+			);
+		}
+
+		function syncOneClickState() {
+			if (state.filters.oneClick && !oneClickDependenciesMatch()) {
+				state.filters.oneClick = false;
+			}
+		}
+
+		function applyOneClickPreset(enabled) {
+			const filters = state.filters;
+			filters.oneClick = enabled;
+			if (enabled) {
+				filters.status = "notStarted";
+				filters.capacity = "unregistered";
+				filters.eligibility = "yes";
+				filters.textCategoryMode = "only";
+				filters.textCategories = [];
+				filters.duration = "any";
+				filters.categories = [...ONE_CLICK_CATEGORIES];
+				filters.scheduleClear = state.scheduleEvents.length > 0;
+			} else {
+				if (filters.status === "notStarted") filters.status = "all";
+				if (filters.capacity === "unregistered") filters.capacity = "all";
+				if (filters.eligibility === "yes") filters.eligibility = "any";
+				if (ONE_CLICK_CATEGORIES.every((category) => filters.categories.includes(category))) {
+					filters.categories = [];
+				}
+				filters.scheduleClear = false;
+			}
+			renderQuickFilter();
+			checkDetailFilterAvailability();
+		}
+
+		function applyOneClickToDialogControls() {
+			elements.filterStatus.value = "notStarted";
+			const capacity = document.querySelector('input[name="capacityFilter"][value="unregistered"]');
+			if (capacity) capacity.checked = true;
+			const eligibility = document.querySelector('input[name="eligibilityFilter"][value="yes"]');
+			if (eligibility) eligibility.checked = true;
+			document.querySelectorAll('input[name="textCategoryFilter"]').forEach((input) => {
+				input.checked = false;
+			});
+			document.querySelector('input[name="textCategoryMode"][value="only"]').checked = true;
+			const duration = document.querySelector('input[name="durationFilter"][value="any"]');
+			if (duration) duration.checked = true;
+			document.querySelectorAll('input[name="categoryFilter"]').forEach((input) => {
+				input.checked = ONE_CLICK_CATEGORIES.includes(input.value);
+			});
+		}
+
+		function syncDialogOneClickCheckbox() {
+			if (!elements.filterOneClick.checked) return;
+			const categories = [...document.querySelectorAll('input[name="categoryFilter"]:checked')]
+				.map((input) => input.value);
+			const matches = (
+				elements.filterStatus.value === "notStarted" &&
+				document.querySelector('input[name="capacityFilter"]:checked')?.value === "unregistered" &&
+				document.querySelector('input[name="eligibilityFilter"]:checked')?.value === "yes" &&
+				!document.querySelector('input[name="textCategoryFilter"]:checked') &&
+				document.querySelector('input[name="durationFilter"]:checked')?.value === "any" &&
+				categories.length === ONE_CLICK_CATEGORIES.length &&
+				ONE_CLICK_CATEGORIES.every((category) => categories.includes(category))
+			);
+			if (!matches) elements.filterOneClick.checked = false;
+		}
+
+		function syncFullRangeControl() {
+			const disabled = currentDateMode() === "none";
+			elements.quickDateOptions.classList.toggle("date-inactive", disabled);
+			elements.dateFrom.closest(".date-fields").classList.toggle("date-inactive", disabled);
+			elements.filterFullRange.disabled = disabled;
+			if (disabled) elements.filterFullRange.checked = false;
+		}
+
+		function activateActivityDateMode() {
+			if (currentDateMode() !== "none") return;
+			document.querySelector('input[name="dateMode"][value="activity"]').checked = true;
+			syncFullRangeControl();
+			updateQuickDateSelection();
+		}
+
+		function renderQuickDateOptions() {
+			const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
+			const today = new Date();
+			today.setHours(12, 0, 0, 0);
+			const mondayIndex = (today.getDay() + 6) % 7;
+			const nextWeekOffset = 7 - mondayIndex;
+			elements.quickDateOptions.innerHTML = Array.from({ length: 7 }, (_, offset) => {
+				const date = new Date(today);
+				date.setDate(date.getDate() + offset);
+				const value = dateInputValue(date);
+				const title = date.getFullYear() === new Date().getFullYear() ? value.slice(5) : value;
+				return `<button class="quick-date" type="button" data-date="${value}" title="${title}">
+					${weekdays[date.getDay()]}
+					${offset >= nextWeekOffset ? "<small>（下周）</small>" : ""}
+				</button>`;
+			}).join("");
+			updateQuickDateSelection();
+		}
+
+		function updateQuickDateSelection() {
+			const onlyOneDay = currentDateMode() !== "none" &&
+				elements.dateFrom.value &&
+				elements.dateFrom.value === elements.dateTo.value;
+			elements.quickDateOptions.querySelectorAll("[data-date]").forEach((button) => {
+				button.classList.toggle("active", onlyOneDay && button.dataset.date === elements.dateFrom.value);
+			});
+		}
+
+		function currentDateMode() {
+			return document.querySelector('input[name="dateMode"]:checked')?.value || "none";
 		}
 
 		function renderFilterControls() {
@@ -5368,7 +5610,13 @@
 			if (state.filters.attendance !== "any") {
 				summaries.push(`考勤：${{ none: "无需考勤", signin: "签到", signout: "签退", both: "签到+签退" }[state.filters.attendance]}`);
 			}
-			if (state.filters.supplement !== "any") summaries.push(`补录活动：${state.filters.supplement === "yes" ? "是" : "否"}`);
+			if (state.filters.textCategories.length) {
+				const labels = TEXT_CATEGORY_OPTIONS
+					.filter((option) => state.filters.textCategories.includes(option.value))
+					.map((option) => option.label);
+				const mode = state.filters.textCategoryMode === "exclude" ? "不看" : "只看";
+				summaries.push(`${mode}类别：${labels.join("、")}`);
+			}
 			if (state.filters.eligibility !== "any") summaries.push(`我不受限：${state.filters.eligibility === "yes" ? "是" : "否"}`);
 			if (state.filters.manualColleges.length) summaries.push(`院系：${state.filters.manualColleges.join("、")}`);
 			if (state.filters.manualGrades.length) summaries.push(`年级：${state.filters.manualGrades.join("、")}`);
@@ -5538,7 +5786,7 @@
 				: "";
 			const longHtml = longItems.length
 				? `<details class="ended-group long-group"${state.longOpen ? " open" : ""}>
-            <summary><span>长期活动 ≥3小时 · ${longItems.length}${longNewCount ? `（新增${longNewCount}）` : ""} · 请自行确认日程</span></summary>
+            <summary><span>长期活动 ≥4小时 · ${longItems.length}${longNewCount ? `（新增${longNewCount}）` : ""} · 请自行确认日程</span></summary>
             <div class="ended-list">${longItems.map(renderCard).join("")}</div>
           </details>`
 				: "";
@@ -5668,16 +5916,6 @@
 			details.centerFrame = window.requestAnimationFrame(follow);
 		}
 
-		const DETAIL_ICON_PATHS = {
-			enrollTime: '<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"></path>',
-			activityTime: '<circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path>',
-			address: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle>',
-			organizer: '<path d="M4 21V5l8-3 8 3v16M4 21h16M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M9 21v-4h6v4"></path>',
-			category: '<path d="m20 13-7 7-9-9V4h7l9 9Z"></path><circle cx="8.5" cy="8.5" r="1.2"></circle>',
-			people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>',
-			requirements: '<rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V2h6v2M8 10h8M8 14h5M8 18h3"></path>'
-		};
-
 		function detailLabel(icon, text) {
 			return `<dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DETAIL_ICON_PATHS[icon]}</svg><span>${text}</span></dt>`;
 		}
@@ -5752,6 +5990,12 @@
           </div>
           <div class="detail-row">${detailLabel("requirements", "报名要求")}<dd class="requirement-tags"><span class="requirement-tag audit">${auditText}</span><span class="requirement-tag homework">${homeworkText}</span><span class="requirement-tag attendance">${attendanceText}</span></dd></div>
         </dl>
+        <div class="detail-section">
+          <h4>${restrictions.length ? "报名限制" : "无报名限制"}</h4>
+          ${restrictions.length ? `<div class="restrictions">
+            ${restrictions.map(([label, value]) => `<div class="restriction"><b>${escapeHtml(label)}</b><span>${escapeHtml(value)}</span></div>`).join("")}
+          </div>` : ""}
+        </div>
 			${showConflicts
 					? conflicts.length >= 4
 						? `<details class="schedule-conflict-collapse">
@@ -5793,22 +6037,757 @@
           <h4>活动公告</h4>
           <p class="detail-loading">${announcementError ? `公告暂时无法加载：${escapeHtml(announcementError)}` : "正在读取公告…"}</p>
         </div>`}
-        <div class="detail-section">
-          <h4>${restrictions.length ? "报名限制" : "无报名限制"}</h4>
-          ${restrictions.length ? `<div class="restrictions">
-            ${restrictions.map(([label, value]) => `<div class="restriction"><b>${escapeHtml(label)}</b><span>${escapeHtml(value)}</span></div>`).join("")}
-          </div>` : ""}
-        </div>
         ${attachmentHtml}
         <div class="activity-footer">
           <p class="activity-id">ID：${escapeHtml(activity.id)}</p>
           <div class="footer-actions">
             <span class="contact-links">${contactActionsHtml(activity)}</span>
-            <button class="contact-link-button official-link-button" data-action="open-official"
+            <button class="footer-action-button" data-action="add-calendar"
+              data-id="${escapeHtml(activity.id)}" type="button">加日程</button>
+            <button class="footer-action-button official-link-button" data-action="open-official"
               data-id="${escapeHtml(activity.id)}" type="button">去官网</button>
           </div>
         </div>`;
 		}
+
+
+		/* ── 对话框 · 通用与筛选 ── */
+
+		function bindDialogDismiss(dialog, close) {
+			dialog.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
+			dialog.addEventListener("click", (event) => { if (event.target === dialog) close(); });
+		}
+
+		function openDialog(dialog) {
+			if (typeof dialog.showModal === "function") dialog.showModal();
+			else dialog.setAttribute("open", "");
+		}
+
+		function closeDialogWithAnimation(dialog, afterClose) {
+			if (!dialog.open || dialog.classList.contains("closing")) return;
+			dialog.classList.add("closing");
+			window.setTimeout(() => {
+				if (typeof dialog.close === "function") dialog.close();
+				else dialog.removeAttribute("open");
+				dialog.classList.remove("closing");
+				if (afterClose) afterClose();
+			}, 100);
+		}
+
+		function openFilterDialog() {
+			elements.filterOneClick.checked = state.filters.oneClick;
+			elements.filterConflict.checked = state.filters.conflict;
+			elements.filterStatus.value = state.filters.status;
+			elements.filterOrganizer.value = state.filters.organizer;
+			[
+				["auditFilter", state.filters.audit],
+				["homeworkFilter", state.filters.homework],
+				["attendanceFilter", state.filters.attendance],
+				["eligibilityFilter", state.filters.eligibility]
+			].forEach(([name, value]) => {
+				const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
+				if (input) input.checked = true;
+			});
+			const restrictionMode = document.querySelector(
+				`input[name="manualRestrictionMode"][value="${state.filters.manualRestrictionMode}"]`
+			);
+			if (restrictionMode) restrictionMode.checked = true;
+			elements.sortMethod.value = state.filters.sortMethod;
+			const sortDirection = document.querySelector(
+				`input[name="sortDirection"][value="${state.filters.sortDirection}"]`
+			);
+			if (sortDirection) sortDirection.checked = true;
+			elements.sortDirection.hidden = state.filters.sortMethod === "official";
+			const capacity = document.querySelector(
+				`input[name="capacityFilter"][value="${state.filters.capacity}"]`
+			);
+			if (capacity) capacity.checked = true;
+			document.querySelectorAll('input[name="campusFilter"]').forEach((input) => {
+				input.checked = state.filters.campusGroups.includes(input.value);
+			});
+			document.querySelectorAll('input[name="pointsFilter"]').forEach((input) => {
+				input.checked = state.filters.points.includes(input.value);
+			});
+			document.querySelectorAll('input[name="textCategoryFilter"]').forEach((input) => {
+				input.checked = state.filters.textCategories.includes(input.value);
+			});
+			const textCategoryMode = document.querySelector(
+				`input[name="textCategoryMode"][value="${state.filters.textCategoryMode}"]`
+			);
+			if (textCategoryMode) textCategoryMode.checked = true;
+			renderCategoryOptions();
+			if (elements.manualRestrictionDetails.open) renderManualRestrictionOptions();
+			const dateMode = document.querySelector(`input[name="dateMode"][value="${state.filters.dateMode}"]`);
+			if (dateMode) dateMode.checked = true;
+			const duration = document.querySelector(
+				`input[name="durationFilter"][value="${state.filters.duration}"]`
+			);
+			if (duration) duration.checked = true;
+			elements.dateFrom.value = state.filters.dateFrom || todayInputValue();
+			elements.dateTo.value = state.filters.dateTo || todayInputValue(7);
+			renderQuickDateOptions();
+			elements.filterFullRange.checked = state.filters.fullRange;
+			syncFullRangeControl();
+			elements.filterMessage.textContent = "";
+			openDialog(elements.filterDialog);
+		}
+
+		function closeFilterDialog() {
+			closeDialogWithAnimation(elements.filterDialog);
+		}
+
+		function applyDialogFilters() {
+			const dateMode = currentDateMode();
+			let from = elements.dateFrom.value;
+			let to = elements.dateTo.value;
+			if (dateMode !== "none") {
+				if (!from || !to) {
+					elements.filterMessage.textContent = "请选择开始日期和结束日期";
+					return;
+				}
+				if (from > to) [from, to] = [to, from];
+			}
+			state.filters.oneClick = elements.filterOneClick.checked;
+			state.filters.conflict = elements.filterConflict.checked;
+			state.filters.status = elements.filterStatus.value;
+			state.filters.organizer = elements.filterOrganizer.value.trim();
+			state.filters.audit = document.querySelector('input[name="auditFilter"]:checked')?.value || "any";
+			state.filters.homework = document.querySelector('input[name="homeworkFilter"]:checked')?.value || "any";
+			state.filters.attendance = document.querySelector('input[name="attendanceFilter"]:checked')?.value || "any";
+			state.filters.textCategoryMode = document.querySelector(
+				'input[name="textCategoryMode"]:checked'
+			)?.value || "only";
+			state.filters.textCategories = [...document.querySelectorAll(
+				'input[name="textCategoryFilter"]:checked'
+			)].map((input) => input.value);
+			state.filters.eligibility = document.querySelector('input[name="eligibilityFilter"]:checked')?.value || "any";
+			state.filters.duration = document.querySelector(
+				'input[name="durationFilter"]:checked'
+			)?.value || "any";
+			state.filters.manualRestrictionMode = document.querySelector(
+				'input[name="manualRestrictionMode"]:checked'
+			)?.value || "match";
+			state.filters.sortMethod = elements.sortMethod.value;
+			state.filters.sortDirection = document.querySelector(
+				'input[name="sortDirection"]:checked'
+			)?.value || "asc";
+			state.filters.capacity = document.querySelector(
+				'input[name="capacityFilter"]:checked'
+			)?.value || "all";
+			state.filters.categories = [...document.querySelectorAll(
+				'input[name="categoryFilter"]:checked'
+			)].map((input) => input.value);
+			state.filters.campusGroups = [...document.querySelectorAll(
+				'input[name="campusFilter"]:checked'
+			)].map((input) => input.value);
+			state.filters.points = [...document.querySelectorAll(
+				'input[name="pointsFilter"]:checked'
+			)].map((input) => input.value);
+			if (elements.manualRestrictionDetails.open) {
+				state.filters.manualColleges = [...document.querySelectorAll(
+					'input[name="manualCollegeFilter"]:checked'
+				)].map((input) => input.value);
+				state.filters.manualGrades = [...document.querySelectorAll(
+					'input[name="manualGradeFilter"]:checked'
+				)].map((input) => input.value);
+				state.filters.manualOrganizations = [...document.querySelectorAll(
+					'input[name="manualOrganizationFilter"]:checked'
+				)].map((input) => input.value);
+				state.filters.manualGenders = [...document.querySelectorAll(
+					'input[name="manualGenderFilter"]:checked'
+				)].map((input) => input.value);
+			}
+			state.filters.dateMode = dateMode;
+			state.filters.dateFrom = dateMode === "none" ? "" : from;
+			state.filters.dateTo = dateMode === "none" ? "" : to;
+			state.filters.fullRange = dateMode !== "none" && elements.filterFullRange.checked;
+			if (state.filters.oneClick && state.scheduleEvents.length) state.filters.scheduleClear = true;
+			syncOneClickState();
+			closeFilterDialog();
+			render();
+			checkDetailFilterAvailability();
+		}
+
+		function resetFilters() {
+			state.filters = defaultFilters();
+			elements.filterOneClick.checked = false;
+			elements.filterConflict.checked = false;
+			elements.filterStatus.value = "all";
+			elements.filterOrganizer.value = "";
+			document.querySelectorAll(
+				'input[name="auditFilter"],input[name="homeworkFilter"],input[name="attendanceFilter"],input[name="eligibilityFilter"]'
+			).forEach((input) => {
+				if (input.value === "any") input.checked = true;
+			});
+			document.querySelectorAll('input[name="textCategoryFilter"]').forEach((input) => {
+				input.checked = false;
+			});
+			document.querySelector('input[name="textCategoryMode"][value="only"]').checked = true;
+			elements.manualRestrictionDetails.open = false;
+			const restrictionMode = document.querySelector(
+				'input[name="manualRestrictionMode"][value="match"]'
+			);
+			if (restrictionMode) restrictionMode.checked = true;
+			[
+				elements.collegeRestrictionOptions,
+				elements.gradeRestrictionOptions,
+				elements.organizationRestrictionOptions,
+				elements.genderRestrictionOptions
+			].forEach((group) => {
+				group.innerHTML = "";
+			});
+			elements.sortMethod.value = "official";
+			document.querySelector('input[name="sortDirection"][value="asc"]').checked = true;
+			elements.sortDirection.hidden = true;
+			document.querySelector('input[name="capacityFilter"][value="all"]').checked = true;
+			document.querySelectorAll('input[name="campusFilter"]').forEach((input) => {
+				input.checked = false;
+			});
+			document.querySelectorAll('input[name="pointsFilter"]').forEach((input) => {
+				input.checked = false;
+			});
+			elements.dateFrom.value = todayInputValue();
+			elements.dateTo.value = todayInputValue(7);
+			elements.filterFullRange.checked = false;
+			document.querySelector('input[name="dateMode"][value="none"]').checked = true;
+			document.querySelector('input[name="durationFilter"][value="any"]').checked = true;
+			elements.filterMessage.textContent = "";
+			render();
+		}
+
+		function checkDetailFilterAvailability() {
+			if (!state.loadingDetails && state.detailMap.size === 0 && state.activities.length > 0) {
+				toast("详情尚未加载，请稍后重试");
+			}
+		}
+
+		function openEndedDialog() {
+			renderEndedDialog();
+			openDialog(elements.endedDialog);
+		}
+
+		function closeEndedDialog() {
+			closeDialogWithAnimation(elements.endedDialog);
+		}
+
+		function renderEndedDialog() {
+			const endedItems = state.activities
+				.filter((row) => isEndedActivity(row))
+				.map((row) => ({ row, activity: getActivityForDisplay(row) }));
+			elements.clearExpiredButton.disabled = !state.activities.some(isExpiredActivity);
+			const cards = renderList(endedItems, { cardsOnly: true });
+			elements.endedDialogBody.innerHTML = cards || emptyStateHtml(
+				"没有符合条件的已结束活动",
+				"当前搜索范围或筛选条件没有匹配结果"
+			);
+		}
+
+		function openClearExpiredDialog() {
+			const expiredRows = expiredActivityRows();
+			if (!expiredRows.length) {
+				toast("没有结束超过14天且未报名的活动");
+				return;
+			}
+			elements.clearExpiredCount.textContent = String(expiredRows.length);
+			elements.clearExpiredMessage.textContent = "";
+			openDialog(elements.clearExpiredDialog);
+		}
+
+		function closeClearExpiredDialog() {
+			closeDialogWithAnimation(elements.clearExpiredDialog);
+		}
+
+		function clearExpiredActivities() {
+			const expiredRows = expiredActivityRows();
+			const ids = new Set(expiredRows.map((row) => String(row.id)));
+			state.activities = state.activities.filter((row) => !ids.has(String(row.id)));
+			ids.forEach((id) => {
+				state.detailMap.delete(id);
+				state.detailErrors.delete(id);
+				state.announcementPromises.delete(id);
+				state.announcementErrors.delete(id);
+				state.openIds.delete(id);
+				state.favoriteIds.delete(id);
+			});
+			saveFavoriteIds();
+			writeCache();
+			render();
+			renderEndedDialog();
+			closeClearExpiredDialog();
+			toast(`已清除${ids.size}个过期未报名活动`);
+		}
+
+		function openOfficialActivityPage(activityId, page) {
+			const paths = {
+				public: "activityShow",
+				personal: "activityShowNormal"
+			};
+			const path = paths[page];
+			if (!path) return;
+			const url = `${OFFICIAL_ACTIVITY_ROOT}${path}/${encodeURIComponent(activityId)}`;
+			window.open(url, "_blank", "noopener,noreferrer");
+			closeOfficialDialog();
+		}
+
+		function openOfficialActivityDialog(activityId) {
+			const row = state.activities.find((item) => String(item.id) === String(activityId));
+			const options = [["public", "宣传页", "公开活动介绍"]];
+			if (row?.registered) {
+				options.push(["personal", "个人页", "报名与个人活动信息"]);
+			} else {
+				openOfficialActivityPage(activityId, "public");
+				return;
+			}
+			elements.officialOptions.innerHTML = options.map(([page, title, description]) => `
+				<button class="official-choice" data-action="official-page" data-page="${page}"
+					data-id="${escapeHtml(activityId)}" type="button">
+					<strong>${title}</strong>
+					<small>${description}</small>
+				</button>`).join("");
+			openDialog(elements.officialDialog);
+		}
+
+		function closeOfficialDialog() {
+			if (!elements.officialDialog.open) return;
+			closeDialogWithAnimation(elements.officialDialog);
+		}
+
+
+		/* ── 日程导出 · ICS 生成 ── */
+
+		function chinaIcsStamp(value) {
+			const source = String(value ?? "").trim();
+			const wallTime = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/.exec(source);
+			if (wallTime) {
+				const [, year, month, day, hour, minute, second = "0"] = wallTime.map(Number);
+				const check = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+				if (
+					check.getUTCFullYear() !== year ||
+					check.getUTCMonth() !== month - 1 ||
+					check.getUTCDate() !== day ||
+					check.getUTCHours() !== hour ||
+					check.getUTCMinutes() !== minute ||
+					check.getUTCSeconds() !== second
+				) return "";
+				return `${String(year).padStart(4, "0")}${String(month).padStart(2, "0")}${String(day).padStart(2, "0")}T${String(hour).padStart(2, "0")}${String(minute).padStart(2, "0")}${String(second).padStart(2, "0")}`;
+			}
+			let date = null;
+			if (/^\d{10,13}$/.test(source)) {
+				const numeric = Number(source);
+				date = new Date(source.length <= 10 ? numeric * 1000 : numeric);
+			} else date = parseDate(value);
+			if (!date) return "";
+			const china = new Date(date.getTime() + 8 * 60 * 60 * 1000);
+			return [
+				String(china.getUTCFullYear()).padStart(4, "0"),
+				String(china.getUTCMonth() + 1).padStart(2, "0"),
+				String(china.getUTCDate()).padStart(2, "0"),
+				"T",
+				String(china.getUTCHours()).padStart(2, "0"),
+				String(china.getUTCMinutes()).padStart(2, "0"),
+				String(china.getUTCSeconds()).padStart(2, "0")
+			].join("");
+		}
+
+		function icsStampInstant(stamp) {
+			const match = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/.exec(stamp || "");
+			if (!match) return 0;
+			const [, year, month, day, hour, minute, second] = match.map(Number);
+			return Date.UTC(year, month - 1, day, hour, minute, second) - 8 * 60 * 60 * 1000;
+		}
+
+		function addMinutesToIcsStamp(stamp, minutes) {
+			const match = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/.exec(stamp || "");
+			if (!match) return "";
+			const [, year, month, day, hour, minute, second] = match.map(Number);
+			const result = new Date(Date.UTC(year, month - 1, day, hour, minute, second) + minutes * 60000);
+			return [
+				String(result.getUTCFullYear()).padStart(4, "0"),
+				String(result.getUTCMonth() + 1).padStart(2, "0"),
+				String(result.getUTCDate()).padStart(2, "0"),
+				"T",
+				String(result.getUTCHours()).padStart(2, "0"),
+				String(result.getUTCMinutes()).padStart(2, "0"),
+				String(result.getUTCSeconds()).padStart(2, "0")
+			].join("");
+		}
+
+		function utcIcsStamp(date = new Date()) {
+			return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+		}
+
+		function escapeIcsText(value) {
+			return String(value ?? "")
+				.replace(/\\/g, "\\\\")
+				.replace(/\r\n|\r|\n/g, "\\n")
+				.replace(/;/g, "\\;")
+				.replace(/,/g, "\\,");
+		}
+
+		function foldIcsLine(line) {
+			const encoder = new TextEncoder();
+			const folded = [];
+			let current = "";
+			let bytes = 0;
+			for (const character of line) {
+				const size = encoder.encode(character).length;
+				if (current && bytes + size > 73) {
+					folded.push(current);
+					current = ` ${character}`;
+					bytes = 1 + size;
+				} else {
+					current += character;
+					bytes += size;
+				}
+			}
+			folded.push(current);
+			return folded.join("\r\n");
+		}
+
+		function buildCalendarIcs(activity, alarmMode, reminderMinutes, options = {}) {
+			const start = chinaIcsStamp(activity.startTime);
+			const end = chinaIcsStamp(activity.endTime);
+			if (!start || !end || end <= start) throw new Error("活动时间不完整，无法添加日程");
+			const officialUrl = `${OFFICIAL_ACTIVITY_ROOT}activityShow/${encodeURIComponent(activity.id)}`;
+			const category = activity.classifyName || categoryGroupFor(activity);
+			const description = `${category} | ${formatHours(activity.hours)}积分 | ${officialUrl}`;
+			const lines = [
+				"BEGIN:VCALENDAR",
+				"VERSION:2.0",
+				"PRODID:-//Chang'an University Activity Filter//ZH-CN",
+				"CALSCALE:GREGORIAN",
+				"METHOD:PUBLISH",
+				"BEGIN:VTIMEZONE",
+				"TZID:Asia/Shanghai",
+				"X-LIC-LOCATION:Asia/Shanghai",
+				"BEGIN:STANDARD",
+				"DTSTART:19700101T000000",
+				"TZOFFSETFROM:+0800",
+				"TZOFFSETTO:+0800",
+				"TZNAME:CST",
+				"END:STANDARD",
+				"END:VTIMEZONE"
+			];
+			const addEvent = (event) => {
+				lines.push(
+					"BEGIN:VEVENT",
+					`UID:${escapeIcsText(event.uid)}@changda-activity-filter`,
+					`DTSTAMP:${utcIcsStamp()}`,
+					`DTSTART;TZID=Asia/Shanghai:${event.start}`,
+					`DTEND;TZID=Asia/Shanghai:${event.end}`,
+					`SUMMARY:${escapeIcsText(event.summary)}`,
+					`DESCRIPTION:${escapeIcsText(description)}`,
+					`LOCATION:${escapeIcsText(activity.address || "")}`,
+					`URL:${officialUrl}`,
+					"SEQUENCE:0",
+					"STATUS:CONFIRMED",
+					"TRANSP:OPAQUE"
+				);
+				event.reminderMinutes.forEach((minutes) => {
+					const trigger = Number(minutes) === 0 ? "PT0M" : `-PT${Number(minutes)}M`;
+					lines.push("BEGIN:VALARM");
+					lines.push(event.alarmMode === "audio" ? "ACTION:AUDIO" : "ACTION:DISPLAY");
+					lines.push(`TRIGGER:${trigger}`);
+					if (event.alarmMode !== "audio") {
+						lines.push(`DESCRIPTION:${escapeIcsText(event.alarmText)}`);
+					}
+					lines.push("END:VALARM");
+				});
+				lines.push("END:VEVENT");
+			};
+			if (options.includeActivityEvent !== false) {
+				addEvent({
+					uid: activity.id,
+					start,
+					end,
+					summary: activity.name,
+					alarmMode,
+					reminderMinutes,
+					alarmText: `活动提醒：${activity.name}`
+				});
+			}
+			if (options.includeEnrollmentEvent === true) {
+				const enrollStart = chinaIcsStamp(activity.enrollStartTime);
+				const enrollEnd = addMinutesToIcsStamp(enrollStart, 10);
+				if (!enrollStart || !enrollEnd) throw new Error("报名开始时间无效，无法创建报名提醒");
+				addEvent({
+					uid: `${activity.id}-enroll`,
+					start: enrollStart,
+					end: enrollEnd,
+					summary: `【报名提醒】${activity.name}`,
+					alarmMode: "display",
+					reminderMinutes: [2],
+					alarmText: `报名提醒：${activity.name}`
+				});
+			}
+			lines.push("END:VCALENDAR");
+			return `${lines.map(foldIcsLine).join("\r\n")}\r\n`;
+		}
+
+		function calendarFileName(activity) {
+			const id = String(activity?.id || "").replace(/[^\dA-Za-z_-]+/g, "").slice(0, 40);
+			return `activity-${id || Date.now()}-calendar.ics`;
+		}
+
+		function downloadBlob(blob, fileName, revokeDelay) {
+			const url = URL.createObjectURL(blob);
+			const link = document.createElement("a");
+			link.href = url;
+			link.download = fileName;
+			document.body.appendChild(link);
+			link.click();
+			link.remove();
+			window.setTimeout(() => URL.revokeObjectURL(url), revokeDelay);
+		}
+
+		function downloadCalendarFile(blob, fileName) {
+			downloadBlob(blob, fileName, 60000);
+		}
+
+		async function shareCalendarFile(blob, fileName, title) {
+			if (typeof File === "function" && typeof navigator.share === "function") {
+				const file = new File([blob], fileName, { type: "text/calendar" });
+				let canShare = true;
+				if (typeof navigator.canShare === "function") {
+					try {
+						canShare = navigator.canShare({ files: [file] });
+					} catch {
+						canShare = false;
+					}
+				}
+				if (canShare) {
+					let shareRequest = null;
+					try {
+						shareRequest = navigator.share({ files: [file], title });
+					} catch {
+						shareRequest = null;
+					}
+					if (shareRequest) {
+						let timer = 0;
+						const outcome = await Promise.race([
+							shareRequest
+								.then(() => "shared")
+								.catch((error) => error?.name === "AbortError" ? "cancelled" : "failed"),
+							new Promise((resolve) => {
+								timer = window.setTimeout(() => resolve("timeout"), 30000);
+							})
+						]);
+						window.clearTimeout(timer);
+						if (outcome === "shared" || outcome === "cancelled" || outcome === "timeout") {
+							return outcome;
+						}
+					}
+				}
+			}
+			downloadCalendarFile(blob, fileName);
+			return "downloaded";
+		}
+
+		function enrollmentReminderAvailable(activity) {
+			const enrollStart = chinaIcsStamp(activity?.enrollStartTime);
+			return Boolean(enrollStart && icsStampInstant(enrollStart) > Date.now());
+		}
+
+		function selectedCalendarAlarmSettings(activity) {
+			const mode = document.querySelector('input[name="calendarAlarmMode"]:checked')?.value || "display";
+			const enrollmentSelected = (
+				enrollmentReminderAvailable(activity) &&
+				elements.calendarEnrollEvent.checked
+			);
+			const normalSelected = [...document.querySelectorAll('input[name="calendarTrigger"]:checked')]
+				.map((input) => Number(input.value))
+				.filter((value) => Number.isInteger(value) && value >= 0);
+			const minutes = mode === "none" ? [] : [...normalSelected];
+			if (mode !== "none" && elements.calendarCustomEnabled.checked) {
+				const custom = Number(elements.calendarCustomMinutes.value);
+				if (!Number.isInteger(custom) || custom < 1 || custom > 525600) {
+					throw new Error("请输入1至525600之间的自定义分钟数");
+				}
+				minutes.push(custom);
+			}
+			const uniqueMinutes = [...new Set(minutes)].sort((first, second) => second - first);
+			if (!uniqueMinutes.length && !enrollmentSelected) throw new Error("请至少选择一个提醒时间");
+			return {
+				mode,
+				minutes: uniqueMinutes,
+				includeActivityEvent: !enrollmentSelected || normalSelected.length > 0,
+				includeEnrollmentEvent: enrollmentSelected
+			};
+		}
+
+		function syncCalendarAlarmControls() {
+			const mode = document.querySelector('input[name="calendarAlarmMode"]:checked')?.value || "display";
+			const disabled = mode === "none";
+			document.querySelectorAll('input[name="calendarTrigger"]').forEach((input) => {
+				input.disabled = disabled;
+			});
+			elements.calendarCustomEnabled.disabled = disabled;
+			elements.calendarCustomMinutes.disabled = disabled || !elements.calendarCustomEnabled.checked;
+			elements.calendarAudioWarning.hidden = mode !== "audio";
+		}
+
+		function calendarActivityFor(activityId) {
+			const id = String(activityId || "");
+			const row = state.activities.find((item) => String(item.id) === id);
+			const detail = state.detailMap.get(id);
+			if (!row && !detail) return null;
+			const merged = {
+				...row,
+				...detail,
+				startTime: detail?.startTime || row?.startTime,
+				endTime: detail?.endTime || row?.endTime
+			};
+			return normalizeActivity(
+				row || merged,
+				merged,
+				detail?.announcements || [],
+				detail?.announcementsLoaded === true
+			);
+		}
+
+		function openCalendarDialog(activityId) {
+			const activity = calendarActivityFor(activityId);
+			const start = chinaIcsStamp(activity?.startTime);
+			const end = chinaIcsStamp(activity?.endTime);
+			if (!activity || !start || !end || end <= start) {
+				toast("活动时间不完整，无法添加日程");
+				return;
+			}
+			elements.calendarDialog.dataset.activityId = String(activity.id);
+			elements.calendarActivitySummary.innerHTML =
+				`${escapeHtml(activity.name)} · ${formatActivityDate(activity.startTime, "开始时间暂无", false)}`;
+			document.querySelector('input[name="calendarAlarmMode"][value="display"]').checked = true;
+			document.querySelectorAll('input[name="calendarTrigger"]').forEach((input) => {
+				input.checked = input.value === "0";
+			});
+			elements.calendarCustomEnabled.checked = false;
+			elements.calendarCustomMinutes.value = "";
+			const enrollmentAvailable = enrollmentReminderAvailable(activity);
+			elements.calendarEnrollEventOption.hidden = !enrollmentAvailable;
+			elements.calendarEnrollEvent.disabled = !enrollmentAvailable;
+			elements.calendarEnrollEvent.checked = false;
+			elements.calendarMessage.textContent = "";
+			syncCalendarAlarmControls();
+			openDialog(elements.calendarDialog);
+		}
+
+		function closeCalendarDialog() {
+			if (!elements.calendarDialog.open) return;
+			closeDialogWithAnimation(elements.calendarDialog);
+		}
+
+		async function exportSelectedActivityCalendar() {
+			const activityId = elements.calendarDialog.dataset.activityId;
+			const activity = calendarActivityFor(activityId);
+			elements.calendarMessage.textContent = "";
+			if (!activity) {
+				elements.calendarMessage.textContent = "活动数据不存在，请刷新后重试";
+				return;
+			}
+			elements.exportCalendarButton.disabled = true;
+			try {
+				const settings = selectedCalendarAlarmSettings(activity);
+				const content = buildCalendarIcs(activity, settings.mode, settings.minutes, settings);
+				const fileName = calendarFileName(activity);
+				const result = await shareCalendarFile(
+					new Blob([content], { type: "text/calendar" }),
+					fileName,
+					`${activity.name}日程`
+				);
+				if (result === "cancelled") return;
+				if (result === "timeout") {
+					elements.calendarMessage.textContent = "系统分享长时间未响应，请重试";
+					return;
+				}
+				closeCalendarDialog();
+				toast(result === "shared" ? "已打开系统分享" : "当前浏览器不支持文件分享，已下载日程文件");
+			} catch (error) {
+				elements.calendarMessage.textContent = error.message || "日程导出失败";
+			} finally {
+				elements.exportCalendarButton.disabled = false;
+			}
+		}
+
+
+		/* ── 附件预览与联系方式 ── */
+
+		function extractQqGroupNumber(text) {
+			const source = String(text || "");
+			for (const pattern of GROUP_NUMBER_PATTERNS) {
+				const match = pattern.exec(source);
+				if (match) return match[1];
+			}
+			return "";
+		}
+
+		function contactActionsFor(activity) {
+			const announcementText = Array.isArray(activity.announcements)
+				? activity.announcements.map((notice) => `${notice.subject || ""}\n${notice.content || ""}`).join("\n")
+				: "";
+			const group = extractQqGroupNumber(`${activity.introduce || ""}\n${announcementText}`);
+			return group
+				? [{
+					label: "进活动群",
+					group,
+					url: `mqqapi://card/show_pslcard?src_type=internal&version=1&uin=${encodeURIComponent(group)}&card_type=group&source=qrcode`
+				}]
+				: [];
+		}
+
+		function contactActionsHtml(activity) {
+			return contactActionsFor(activity).map((action) =>
+				`<a class="footer-action-button group-link-button" href="${escapeHtml(action.url)}" data-qq-group="${escapeHtml(action.group)}" title="QQ群号：${escapeHtml(action.group)}">${escapeHtml(action.label)}</a>`
+			).join("");
+		}
+
+		function attachmentIsImage(url, name) {
+			const imageExtensions = new Set(["avif", "bmp", "gif", "jpg", "jpeg", "png", "svg", "webp"]);
+			const extensionOf = (value) => {
+				const path = String(value || "").split(/[?#]/)[0];
+				const baseName = path.slice(path.lastIndexOf("/") + 1);
+				const dot = baseName.lastIndexOf(".");
+				return dot >= 0 ? baseName.slice(dot + 1).toLowerCase() : "";
+			};
+			const nameExtension = extensionOf(name);
+			return imageExtensions.has(nameExtension || extensionOf(url));
+		}
+
+		function openAttachmentPreview(button) {
+			const url = safeUrl(button.dataset.url);
+			if (!url) {
+				toast("附件地址无效");
+				return;
+			}
+			const name = button.dataset.name || "附件";
+			const isImage = attachmentIsImage(url, name);
+			const preview = elements.attachmentDialog.querySelector(".attachment-preview");
+			elements.attachmentDialog.classList.toggle("document-preview", !isImage);
+			elements.attachmentDialog.style.height = isImage ? "" : "auto";
+			preview.hidden = !isImage;
+			preview.style.display = isImage ? "" : "none";
+			elements.attachmentDialogTitle.textContent = name;
+			elements.attachmentDialogTitle.title = name;
+			elements.attachmentFrame.hidden = true;
+			elements.attachmentImage.hidden = !isImage;
+			elements.attachmentFrame.style.display = "none";
+			elements.attachmentImage.style.display = isImage ? "block" : "none";
+			elements.attachmentFrame.src = "about:blank";
+			if (isImage) elements.attachmentImage.src = url;
+			else elements.attachmentImage.removeAttribute("src");
+			elements.downloadAttachmentButton.href = url;
+			elements.downloadAttachmentButton.download = name;
+			openDialog(elements.attachmentDialog);
+		}
+
+		function closeAttachmentPreview() {
+			closeDialogWithAnimation(elements.attachmentDialog, () => {
+				elements.attachmentFrame.src = "about:blank";
+				elements.attachmentImage.removeAttribute("src");
+			});
+		}
+
+
+		/* ── 导入导出与过期备份 ── */
 
 		async function importActivitiesFile(file) {
 			if (!file) return;
@@ -5919,16 +6898,10 @@
 			const blob = new Blob([JSON.stringify(payload, null, 2)], {
 				type: "application/json;charset=utf-8"
 			});
-			const url = URL.createObjectURL(blob);
-			const link = document.createElement("a");
-			link.href = url;
-			link.download = payload.exportScope === "expired-cleanup"
-				? `长安大学过期活动备份-${dateInputValue(now)}-${pad(now.getHours())}${pad(now.getMinutes())}.json`
+			const fileName = payload.exportScope === "expired-cleanup"
+				? `长安大学过期未报名活动备份-${dateInputValue(now)}-${pad(now.getHours())}${pad(now.getMinutes())}.json`
 				: `长安大学活动-${dateInputValue(now)}-${pad(now.getHours())}${pad(now.getMinutes())}.json`;
-			document.body.appendChild(link);
-			link.click();
-			link.remove();
-			window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+			downloadBlob(blob, fileName, 1500);
 		}
 
 		function exportAllActivities() {
@@ -5951,17 +6924,212 @@
 			return payload.activityCount;
 		}
 
-		function renderQuickFilter() {
-			const useViewTransition =
-				document.startViewTransition &&
-				window.innerWidth > 480 &&
-				state.activities.length <= 120 &&
-				!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-			if (!useViewTransition) {
-				render();
+
+		/* ── 展开收起与回到顶部 ── */
+
+		function expandAllActivities() {
+			const visibleIds = new Set(
+				filteredActivities().map(({ activity }) => String(activity.id))
+			);
+			elements.activityList.querySelectorAll(".ended-group").forEach((group) => {
+				group.open = true;
+			});
+			elements.activityList.querySelectorAll("details[data-activity-id]").forEach((details) => {
+				const id = details.dataset.activityId;
+				if (!visibleIds.has(id)) return;
+				details.classList.remove("no-details-transition");
+				state.openIds.add(id);
+				details.open = true;
+				hydrateCardDetails(details);
+			});
+			state.ongoingOpen = true;
+			state.longOpen = true;
+			updateBulkToggleVisibility();
+		}
+
+		function collapseAllActivities() {
+			state.openIds.clear();
+			state.ongoingOpen = false;
+			state.longOpen = false;
+			elements.activityList.querySelectorAll(".ended-group").forEach((group) => {
+				group.classList.add("no-details-transition");
+				group.open = false;
+			});
+			const openDetails = [...elements.activityList.querySelectorAll("details[data-activity-id]")]
+				.filter((details) => details.open);
+			openDetails.forEach((details, index) => {
+				if (index >= 10) details.classList.add("no-details-transition");
+				details.open = false;
+			});
+			window.setTimeout(() => {
+				elements.activityList.querySelectorAll(".no-details-transition").forEach((details) => {
+					details.classList.remove("no-details-transition");
+				});
+			}, 260);
+			updateBulkToggleVisibility();
+		}
+
+		function updateBackToTopVisibility() {
+			elements.backToTopButton.hidden = window.scrollY < window.innerHeight * 0.6;
+		}
+
+
+		/* ── 自动更新与操作分发 ── */
+
+		function stopAutoUpdate() {
+			autoUpdateEnabled = false;
+			window.clearTimeout(autoUpdateTimer);
+			autoUpdateTimer = 0;
+		}
+
+		function scheduleAutoUpdate() {
+			window.clearTimeout(autoUpdateTimer);
+			autoUpdateTimer = 0;
+			const reference = Math.max(state.lastUpdateAt || 0, lastAutoUpdateAttemptAt);
+			const delay = reference
+				? Math.max(0, UPDATE_INTERVAL - (Date.now() - reference))
+				: UPDATE_INTERVAL;
+			autoUpdateTimer = window.setTimeout(runAutoUpdate, delay);
+		}
+
+		async function runAutoUpdate() {
+			if (!autoUpdateEnabled) return;
+			if (state.loading) {
+				autoUpdateTimer = window.setTimeout(runAutoUpdate, 60 * 1000);
 				return;
 			}
-			document.startViewTransition(() => render());
+			lastAutoUpdateAttemptAt = Date.now();
+			if (!state.isLogin || !state.token) {
+				const authenticated = await ensureSessionForLazyRequest();
+				if (!authenticated) {
+					scheduleAutoUpdate();
+					return;
+				}
+			}
+			await loadActivities(true);
+			if (autoUpdateEnabled) scheduleAutoUpdate();
+		}
+
+		function startAutoUpdate() {
+			autoUpdateEnabled = true;
+			scheduleAutoUpdate();
+		}
+
+		async function updateActivitiesFromUser() {
+			if (state.loading) return;
+			const now = Date.now();
+			if (lastManualRefreshAt && now - lastManualRefreshAt < 20 * 1000) {
+				window.alert("请慢点刷新！活动列表已有本地缓存，频繁刷新会增加服务器压力");
+			}
+			lastManualRefreshAt = now;
+			if (!state.isLogin || !state.token) {
+				if (!rememberedCredentials()) {
+					showLogin("请登录后更新活动");
+					return;
+				}
+				applyRememberedLoginForm();
+				const success = await loginWithForm({ loadAfterLogin: false });
+				if (!success || !state.isLogin) {
+					toast("登录失败，未能更新活动");
+					return;
+				}
+			}
+			state.announcementErrors.clear();
+			await loadActivities(true);
+			if (state.isLogin && state.token) {
+				lastAutoUpdateAttemptAt = Date.now();
+				scheduleAutoUpdate();
+			} else {
+				stopAutoUpdate();
+			}
+		}
+
+		function handleActivityAction(button, refreshEnded = false) {
+			switch (button.dataset.action) {
+				case "favorite":
+					toggleFavorite(button.dataset.id);
+					if (refreshEnded) renderEndedDialog();
+					break;
+				case "add-calendar":
+					openCalendarDialog(button.dataset.id);
+					break;
+				case "open-official":
+					openOfficialActivityDialog(button.dataset.id);
+					break;
+				case "preview-attachment":
+					openAttachmentPreview(button);
+					break;
+				case "reset":
+					resetFilters();
+					break;
+				case "retry":
+					loadActivities(true);
+					break;
+				case "open-ended":
+					openEndedDialog();
+					break;
+			}
+		}
+
+		async function boot() {
+			applyRememberedLoginForm();
+			const cachedPreview = readLatestActivityCache();
+			if (cachedPreview) {
+				showCachedActivityPreview(cachedPreview);
+				return;
+			}
+			const savedToken = readStoredToken();
+			if (savedToken && rememberedLoginEnabled()) {
+				state.token = savedToken;
+				try {
+					const entered = await enterApp();
+					if (!entered) showLogin("登录已失效，请重新登录");
+				} catch {
+					showLogin("无法恢复上次登录，请重新登录");
+				}
+			} else if (rememberedCredentials()) {
+				await loginWithForm();
+			} else {
+				showLogin();
+			}
+		}
+
+
+		/* ── 其他工具函数 ── */
+
+		function defaultFilters() {
+			return {
+				keyword: "",
+				oneClick: false,
+				highPoints: false,
+				scheduleClear: false,
+				conflict: false,
+				favoritesOnly: false,
+				status: "all",
+				capacity: "all",
+				organizer: "",
+				audit: "any",
+				homework: "any",
+				attendance: "any",
+				textCategoryMode: "only",
+				textCategories: [],
+				eligibility: "any",
+				manualColleges: [],
+				manualGrades: [],
+				manualOrganizations: [],
+				manualGenders: [],
+				manualRestrictionMode: "match",
+				categories: [],
+				campusGroups: [],
+				points: [],
+				duration: "any",
+				sortMethod: "official",
+				sortDirection: "asc",
+				dateMode: "none",
+				dateFrom: "",
+				dateTo: "",
+				fullRange: false
+			};
 		}
 
 		function updateQuickFilter(key, value) {
@@ -5970,352 +7138,166 @@
 			renderQuickFilter();
 		}
 
-		function checkDetailFilterAvailability() {
-			if (!state.loadingDetails && state.detailMap.size === 0 && state.activities.length > 0) {
-				toast("详情尚未加载，请稍后重试");
-			}
-		}
 
-		function renderCategoryOptions() {
-			elements.categoryOptions.innerHTML = CATEGORY_GROUPS
-				.map((category) => `
-          <label class="check-pill">
-            <input type="checkbox" name="categoryFilter" value="${escapeHtml(category)}"${state.filters.categories.includes(category) ? " checked" : ""}>
-            ${escapeHtml(category)}
-          </label>
-			`).join("");
-		}
+		const state = {
+			token: "",
+			activities: [],
+			detailMap: new Map(),
+			detailErrors: new Map(),
+			announcementPromises: new Map(),
+			announcementErrors: new Map(),
+			departmentMap: new Map(),
+			conflictMap: new Map(),
+			conflictSignature: "",
+			favoriteIds: new Set(),
+			newIds: new Set(),
+			openIds: new Set(),
+			scrollTargetId: "",
+			scrollTargetUntil: 0,
+			scrollTargetClamped: false,
+			scheduleEvents: [],
+			scheduleFileName: "",
+			isLogin: false,
+			loading: false,
+			loadingDetails: false,
+			ongoingOpen: true,
+			longOpen: true,
+			lastUpdateAt: 0,
+			loadEpoch: 0,
+			loadPhase: "complete",
+			initialLoadIds: new Set(),
+			user: null,
+			searchScope: "full",
+			filters: defaultFilters()
+		};
 
-		function renderRestrictionOptions(container, name, values, selected) {
-			container.innerHTML = values.length
-				? values.map((value) => `
-            <label class="check-pill"><input type="checkbox" name="${name}" value="${escapeHtml(value)}"${selected.includes(value) ? " checked" : ""}>${escapeHtml(value)}</label>
-          `).join("")
-				: '<span class="filter-help">暂无可选项</span>';
-		}
+		state.favoriteIds = loadFavoriteIds();
+		let authRecoveryPromise = null;
 
-		function renderManualRestrictionOptions() {
-			if (state.loading && state.loadPhase !== "complete") {
-				[
-					elements.collegeRestrictionOptions,
-					elements.gradeRestrictionOptions,
-					elements.organizationRestrictionOptions,
-					elements.genderRestrictionOptions
-				].forEach((container) => {
-					container.innerHTML = '<span class="filter-help">正在加载筛选选项……</span>';
-				});
-				return;
-			}
-			const activities = currentActivity()
-				.filter(({ activity }) => !isEndedActivity(activity))
-				.map(({ activity }) => activity);
-			const values = { colleges: new Set(), grades: new Set(), organizations: new Set() };
-			activities.forEach((activity) => {
-				namesFromList(activity.collegeList).forEach((value) => values.colleges.add(value));
-				namesFromList(activity.gradeList).forEach((value) => values.grades.add(value));
-				namesFromList(activity.organizationList).forEach((value) => values.organizations.add(value));
-			});
-			const sorted = (set) => [...set].sort((first, second) => first.localeCompare(second, "zh-CN"));
-			renderRestrictionOptions(elements.collegeRestrictionOptions, "manualCollegeFilter", sorted(values.colleges), state.filters.manualColleges);
-			renderRestrictionOptions(elements.gradeRestrictionOptions, "manualGradeFilter", sorted(values.grades), state.filters.manualGrades);
-			renderRestrictionOptions(elements.organizationRestrictionOptions, "manualOrganizationFilter", sorted(values.organizations), state.filters.manualOrganizations);
-			renderRestrictionOptions(elements.genderRestrictionOptions, "manualGenderFilter", ["男", "女"], state.filters.manualGenders);
-		}
+		const $ = (id) => document.getElementById(id);
+		const elements = {
+			loginView: $("loginView"),
+			appView: $("appView"),
+			loginForm: $("loginForm"),
+			accountInput: $("accountInput"),
+			passwordInput: $("passwordInput"),
+			togglePassword: $("togglePassword"),
+			rememberLogin: $("rememberLogin"),
+			loginButton: $("loginButton"),
+			loginMessage: $("loginMessage"),
+			tokenInput: $("tokenInput"),
+			tokenLoginButton: $("tokenLoginButton"),
+			accountButton: $("accountButton"),
+			welcomeLine: $("welcomeLine"),
+			importButton: $("importButton"),
+			importInput: $("importInput"),
+			exportButton: $("exportButton"),
+			refreshButton: $("refreshButton"),
+			expandAllButton: $("expandAllButton"),
+			collapseAllButton: $("collapseAllButton"),
+			searchInput: $("searchInput"),
+			searchScope: $("searchScope"),
+			clearSearch: $("clearSearch"),
+			openFilterButton: $("openFilterButton"),
+			filterCount: $("filterCount"),
+			favoriteFilterButton: $("favoriteFilterButton"),
+			favoriteCount: $("favoriteCount"),
+			scheduleClearButton: $("scheduleClearButton"),
+			loadBanner: $("loadBanner"),
+			loadText: $("loadText"),
+			activeSummary: $("activeSummary"),
+			resultCount: $("resultCount"),
+			detailProgress: $("detailProgress"),
+			activityList: $("activityList"),
+			filterDialog: $("filterDialog"),
+			endedDialog: $("endedDialog"),
+			endedDialogBody: $("endedDialogBody"),
+			closeEndedButton: $("closeEndedButton"),
+			clearExpiredButton: $("clearExpiredButton"),
+			clearExpiredDialog: $("clearExpiredDialog"),
+			clearExpiredCount: $("clearExpiredCount"),
+			clearExpiredMessage: $("clearExpiredMessage"),
+			closeClearExpiredButton: $("closeClearExpiredButton"),
+			cancelClearExpiredButton: $("cancelClearExpiredButton"),
+			backupClearExpiredButton: $("backupClearExpiredButton"),
+			directClearExpiredButton: $("directClearExpiredButton"),
+			calendarDialog: $("calendarDialog"),
+			closeCalendarButton: $("closeCalendarButton"),
+			calendarTriggerGrid: $("calendarTriggerGrid"),
+			calendarCustomEnabled: $("calendarCustomEnabled"),
+			calendarCustomMinutes: $("calendarCustomMinutes"),
+			calendarEnrollEventOption: $("calendarEnrollEventOption"),
+			calendarEnrollEvent: $("calendarEnrollEvent"),
+			calendarMessage: $("calendarMessage"),
+			calendarActivitySummary: $("calendarActivitySummary"),
+			calendarAudioWarning: $("calendarAudioWarning"),
+			exportCalendarButton: $("exportCalendarButton"),
+			officialDialog: $("officialDialog"),
+			officialOptions: $("officialOptions"),
+			closeOfficialButton: $("closeOfficialButton"),
+			attachmentDialog: $("attachmentDialog"),
+			attachmentDialogTitle: $("attachmentDialogTitle"),
+			attachmentImage: $("attachmentImage"),
+			attachmentFrame: $("attachmentFrame"),
+			closeAttachmentButton: $("closeAttachmentButton"),
+			closeAttachmentFooterButton: $("closeAttachmentFooterButton"),
+			downloadAttachmentButton: $("downloadAttachmentButton"),
+			closeFilterButton: $("closeFilterButton"),
+			filterOneClick: $("filterOneClick"),
+			filterConflict: $("filterConflict"),
+			filterStatus: $("filterStatus"),
+			filterOrganizer: $("filterOrganizer"),
+			manualRestrictionDetails: $("manualRestrictionDetails"),
+			collegeRestrictionOptions: $("collegeRestrictionOptions"),
+			gradeRestrictionOptions: $("gradeRestrictionOptions"),
+			organizationRestrictionOptions: $("organizationRestrictionOptions"),
+			genderRestrictionOptions: $("genderRestrictionOptions"),
+			categoryOptions: $("categoryOptions"),
+			sortMethod: $("sortMethod"),
+			sortDirection: $("sortDirection"),
+			icsStatus: $("icsStatus"),
+			icsImportButton: $("icsImportButton"),
+			icsClearButton: $("icsClearButton"),
+			icsInput: $("icsInput"),
+			filterFullRange: $("filterFullRange"),
+			quickDateOptions: $("quickDateOptions"),
+			dateFrom: $("dateFrom"),
+			dateTo: $("dateTo"),
+			filterMessage: $("filterMessage"),
+			resetFilterButton: $("resetFilterButton"),
+			applyFilterButton: $("applyFilterButton"),
+			backToTopButton: $("backToTopButton"),
+			toast: $("toast"),
+			dictionaryTooltip: $("dictionaryTooltip")
+		};
 
-		function oneClickDependenciesMatch() {
-			const filters = state.filters;
-			return (
-				filters.status === "notStarted" &&
-				filters.capacity === "unregistered" &&
-				filters.eligibility === "yes" &&
-				filters.supplement === "no" &&
-				filters.duration === "any" &&
-				ONE_CLICK_CATEGORIES.every((category) => filters.categories.includes(category)) &&
-				filters.categories.length === ONE_CLICK_CATEGORIES.length &&
-				(!state.scheduleEvents.length || filters.scheduleClear)
-			);
-		}
+		let toastTimer = 0;
+		let searchTimer = 0;
+		let autoUpdateTimer = 0;
+		let lastAutoUpdateAttemptAt = 0;
+		let lastManualRefreshAt = 0;
+		let autoUpdateEnabled = false;
 
-		function syncOneClickState() {
-			if (state.filters.oneClick && !oneClickDependenciesMatch()) {
-				state.filters.oneClick = false;
-			}
-		}
 
-		function applyOneClickPreset(enabled) {
-			const filters = state.filters;
-			filters.oneClick = enabled;
-			if (enabled) {
-				filters.status = "notStarted";
-				filters.capacity = "unregistered";
-				filters.eligibility = "yes";
-				filters.supplement = "no";
-				filters.duration = "any";
-				filters.categories = [...ONE_CLICK_CATEGORIES];
-				filters.scheduleClear = state.scheduleEvents.length > 0;
-			} else {
-				if (filters.status === "notStarted") filters.status = "all";
-				if (filters.capacity === "unregistered") filters.capacity = "all";
-				if (filters.eligibility === "yes") filters.eligibility = "any";
-				if (filters.supplement === "no") filters.supplement = "any";
-				if (ONE_CLICK_CATEGORIES.every((category) => filters.categories.includes(category))) {
-					filters.categories = [];
-				}
-				filters.scheduleClear = false;
-			}
-			renderQuickFilter();
-			checkDetailFilterAvailability();
-		}
+		const SPACER_HTML = '<span class="sp"></span>';
+		const DATE_TIME_GAP = ` ${SPACER_HTML}`;
+		const DATE_RANGE_GAP = ` ${SPACER_HTML}~ ${SPACER_HTML}`;
+		const DATE_TO_GAP = " 至 ";
 
-		function applyOneClickToDialogControls() {
-			elements.filterStatus.value = "notStarted";
-			const capacity = document.querySelector('input[name="capacityFilter"][value="unregistered"]');
-			if (capacity) capacity.checked = true;
-			const eligibility = document.querySelector('input[name="eligibilityFilter"][value="yes"]');
-			if (eligibility) eligibility.checked = true;
-			const supplement = document.querySelector('input[name="supplementFilter"][value="no"]');
-			if (supplement) supplement.checked = true;
-			const duration = document.querySelector('input[name="durationFilter"][value="any"]');
-			if (duration) duration.checked = true;
-			document.querySelectorAll('input[name="categoryFilter"]').forEach((input) => {
-				input.checked = ONE_CLICK_CATEGORIES.includes(input.value);
-			});
-		}
 
-		function syncDialogOneClickCheckbox() {
-			if (!elements.filterOneClick.checked) return;
-			const categories = [...document.querySelectorAll('input[name="categoryFilter"]:checked')]
-				.map((input) => input.value);
-			const matches = (
-				elements.filterStatus.value === "notStarted" &&
-				document.querySelector('input[name="capacityFilter"]:checked')?.value === "unregistered" &&
-				document.querySelector('input[name="eligibilityFilter"]:checked')?.value === "yes" &&
-				document.querySelector('input[name="supplementFilter"]:checked')?.value === "no" &&
-				document.querySelector('input[name="durationFilter"]:checked')?.value === "any" &&
-				categories.length === ONE_CLICK_CATEGORIES.length &&
-				ONE_CLICK_CATEGORIES.every((category) => categories.includes(category))
-			);
-			if (!matches) elements.filterOneClick.checked = false;
-		}
+		const icsDateFormatters = new Map();
 
-		function syncFullRangeControl() {
-			const disabled = currentDateMode() === "none";
-			elements.quickDateOptions.classList.toggle("date-inactive", disabled);
-			elements.dateFrom.closest(".date-fields").classList.toggle("date-inactive", disabled);
-			elements.filterFullRange.disabled = disabled;
-			if (disabled) elements.filterFullRange.checked = false;
-		}
 
-		function activateActivityDateMode() {
-			if (currentDateMode() !== "none") return;
-			document.querySelector('input[name="dateMode"][value="activity"]').checked = true;
-			syncFullRangeControl();
-			updateQuickDateSelection();
-		}
+		const DETAIL_ICON_PATHS = {
+			enrollTime: '<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"></path>',
+			activityTime: '<circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path>',
+			address: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle>',
+			organizer: '<path d="M4 21V5l8-3 8 3v16M4 21h16M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M9 21v-4h6v4"></path>',
+			category: '<path d="m20 13-7 7-9-9V4h7l9 9Z"></path><circle cx="8.5" cy="8.5" r="1.2"></circle>',
+			people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>',
+			requirements: '<rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V2h6v2M8 10h8M8 14h5M8 18h3"></path>'
+		};
 
-		function renderQuickDateOptions() {
-			const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
-			const today = new Date();
-			today.setHours(12, 0, 0, 0);
-			const mondayIndex = (today.getDay() + 6) % 7;
-			const nextWeekOffset = 7 - mondayIndex;
-			elements.quickDateOptions.innerHTML = Array.from({ length: 7 }, (_, offset) => {
-				const date = new Date(today);
-				date.setDate(date.getDate() + offset);
-				const value = dateInputValue(date);
-				const title = date.getFullYear() === new Date().getFullYear() ? value.slice(5) : value;
-				return `<button class="quick-date" type="button" data-date="${value}" title="${title}">
-					${weekdays[date.getDay()]}
-					${offset >= nextWeekOffset ? "<small>（下周）</small>" : ""}
-				</button>`;
-			}).join("");
-			updateQuickDateSelection();
-		}
-
-		function updateQuickDateSelection() {
-			const onlyOneDay = currentDateMode() !== "none" &&
-				elements.dateFrom.value &&
-				elements.dateFrom.value === elements.dateTo.value;
-			elements.quickDateOptions.querySelectorAll("[data-date]").forEach((button) => {
-				button.classList.toggle("active", onlyOneDay && button.dataset.date === elements.dateFrom.value);
-			});
-		}
-
-		function openFilterDialog() {
-			elements.filterOneClick.checked = state.filters.oneClick;
-			elements.filterConflict.checked = state.filters.conflict;
-			elements.filterStatus.value = state.filters.status;
-			elements.filterOrganizer.value = state.filters.organizer;
-			[
-				["auditFilter", state.filters.audit],
-				["homeworkFilter", state.filters.homework],
-				["attendanceFilter", state.filters.attendance],
-				["supplementFilter", state.filters.supplement],
-				["eligibilityFilter", state.filters.eligibility]
-			].forEach(([name, value]) => {
-				const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
-				if (input) input.checked = true;
-			});
-			const restrictionMode = document.querySelector(
-				`input[name="manualRestrictionMode"][value="${state.filters.manualRestrictionMode}"]`
-			);
-			if (restrictionMode) restrictionMode.checked = true;
-			elements.sortMethod.value = state.filters.sortMethod;
-			const sortDirection = document.querySelector(
-				`input[name="sortDirection"][value="${state.filters.sortDirection}"]`
-			);
-			if (sortDirection) sortDirection.checked = true;
-			elements.sortDirection.hidden = state.filters.sortMethod === "official";
-			const capacity = document.querySelector(
-				`input[name="capacityFilter"][value="${state.filters.capacity}"]`
-			);
-			if (capacity) capacity.checked = true;
-			document.querySelectorAll('input[name="campusFilter"]').forEach((input) => {
-				input.checked = state.filters.campusGroups.includes(input.value);
-			});
-			document.querySelectorAll('input[name="pointsFilter"]').forEach((input) => {
-				input.checked = state.filters.points.includes(input.value);
-			});
-			renderCategoryOptions();
-			if (elements.manualRestrictionDetails.open) renderManualRestrictionOptions();
-			const dateMode = document.querySelector(`input[name="dateMode"][value="${state.filters.dateMode}"]`);
-			if (dateMode) dateMode.checked = true;
-			const duration = document.querySelector(
-				`input[name="durationFilter"][value="${state.filters.duration}"]`
-			);
-			if (duration) duration.checked = true;
-			elements.dateFrom.value = state.filters.dateFrom || todayInputValue();
-			elements.dateTo.value = state.filters.dateTo || todayInputValue(7);
-			renderQuickDateOptions();
-			elements.filterFullRange.checked = state.filters.fullRange;
-			syncFullRangeControl();
-			elements.filterMessage.textContent = "";
-			openDialog(elements.filterDialog);
-		}
-
-		function closeFilterDialog() {
-			closeDialogWithAnimation(elements.filterDialog);
-		}
-
-		function currentDateMode() {
-			return document.querySelector('input[name="dateMode"]:checked')?.value || "none";
-		}
-
-		function applyDialogFilters() {
-			const dateMode = currentDateMode();
-			let from = elements.dateFrom.value;
-			let to = elements.dateTo.value;
-			if (dateMode !== "none") {
-				if (!from || !to) {
-					elements.filterMessage.textContent = "请选择开始日期和结束日期";
-					return;
-				}
-				if (from > to) [from, to] = [to, from];
-			}
-			state.filters.oneClick = elements.filterOneClick.checked;
-			state.filters.conflict = elements.filterConflict.checked;
-			state.filters.status = elements.filterStatus.value;
-			state.filters.organizer = elements.filterOrganizer.value.trim();
-			state.filters.audit = document.querySelector('input[name="auditFilter"]:checked')?.value || "any";
-			state.filters.homework = document.querySelector('input[name="homeworkFilter"]:checked')?.value || "any";
-			state.filters.attendance = document.querySelector('input[name="attendanceFilter"]:checked')?.value || "any";
-			state.filters.supplement = document.querySelector('input[name="supplementFilter"]:checked')?.value || "any";
-			state.filters.eligibility = document.querySelector('input[name="eligibilityFilter"]:checked')?.value || "any";
-			state.filters.duration = document.querySelector(
-				'input[name="durationFilter"]:checked'
-			)?.value || "any";
-			state.filters.manualRestrictionMode = document.querySelector(
-				'input[name="manualRestrictionMode"]:checked'
-			)?.value || "match";
-			state.filters.sortMethod = elements.sortMethod.value;
-			state.filters.sortDirection = document.querySelector(
-				'input[name="sortDirection"]:checked'
-			)?.value || "asc";
-			state.filters.capacity = document.querySelector(
-				'input[name="capacityFilter"]:checked'
-			)?.value || "all";
-			state.filters.categories = [...document.querySelectorAll(
-				'input[name="categoryFilter"]:checked'
-			)].map((input) => input.value);
-			state.filters.campusGroups = [...document.querySelectorAll(
-				'input[name="campusFilter"]:checked'
-			)].map((input) => input.value);
-			state.filters.points = [...document.querySelectorAll(
-				'input[name="pointsFilter"]:checked'
-			)].map((input) => input.value);
-			if (elements.manualRestrictionDetails.open) {
-				state.filters.manualColleges = [...document.querySelectorAll(
-					'input[name="manualCollegeFilter"]:checked'
-				)].map((input) => input.value);
-				state.filters.manualGrades = [...document.querySelectorAll(
-					'input[name="manualGradeFilter"]:checked'
-				)].map((input) => input.value);
-				state.filters.manualOrganizations = [...document.querySelectorAll(
-					'input[name="manualOrganizationFilter"]:checked'
-				)].map((input) => input.value);
-				state.filters.manualGenders = [...document.querySelectorAll(
-					'input[name="manualGenderFilter"]:checked'
-				)].map((input) => input.value);
-			}
-			state.filters.dateMode = dateMode;
-			state.filters.dateFrom = dateMode === "none" ? "" : from;
-			state.filters.dateTo = dateMode === "none" ? "" : to;
-			state.filters.fullRange = dateMode !== "none" && elements.filterFullRange.checked;
-			if (state.filters.oneClick && state.scheduleEvents.length) state.filters.scheduleClear = true;
-			syncOneClickState();
-			closeFilterDialog();
-			render();
-			checkDetailFilterAvailability();
-		}
-
-		function resetFilters() {
-			state.filters = defaultFilters();
-			elements.filterOneClick.checked = false;
-			elements.filterConflict.checked = false;
-			elements.filterStatus.value = "all";
-			elements.filterOrganizer.value = "";
-			document.querySelectorAll(
-				'input[name="auditFilter"],input[name="homeworkFilter"],input[name="attendanceFilter"],input[name="supplementFilter"],input[name="eligibilityFilter"]'
-			).forEach((input) => {
-				if (input.value === "any") input.checked = true;
-			});
-			elements.manualRestrictionDetails.open = false;
-			const restrictionMode = document.querySelector(
-				'input[name="manualRestrictionMode"][value="match"]'
-			);
-			if (restrictionMode) restrictionMode.checked = true;
-			[
-				elements.collegeRestrictionOptions,
-				elements.gradeRestrictionOptions,
-				elements.organizationRestrictionOptions,
-				elements.genderRestrictionOptions
-			].forEach((group) => {
-				group.innerHTML = "";
-			});
-			elements.sortMethod.value = "official";
-			document.querySelector('input[name="sortDirection"][value="asc"]').checked = true;
-			elements.sortDirection.hidden = true;
-			document.querySelector('input[name="capacityFilter"][value="all"]').checked = true;
-			document.querySelectorAll('input[name="campusFilter"]').forEach((input) => {
-				input.checked = false;
-			});
-			document.querySelectorAll('input[name="pointsFilter"]').forEach((input) => {
-				input.checked = false;
-			});
-			elements.dateFrom.value = todayInputValue();
-			elements.dateTo.value = todayInputValue(7);
-			elements.filterFullRange.checked = false;
-			document.querySelector('input[name="dateMode"][value="none"]').checked = true;
-			document.querySelector('input[name="durationFilter"][value="any"]').checked = true;
-			elements.filterMessage.textContent = "";
-			render();
-		}
-
-		function togglePasswordVisibility() {
-			const show = elements.passwordInput.type === "password";
-			elements.passwordInput.type = show ? "text" : "password";
-			elements.togglePassword.setAttribute("aria-label", show ? "隐藏密码" : "显示密码");
-		}
 
 		elements.loginForm.addEventListener("submit", async (event) => {
 			event.preventDefault();
@@ -6405,73 +7387,7 @@
 		elements.icsClearButton.addEventListener("click", clearIcsSchedule);
 		elements.exportButton.addEventListener("click", exportAllActivities);
 
-		function stopAutoUpdate() {
-			autoUpdateEnabled = false;
-			window.clearTimeout(autoUpdateTimer);
-			autoUpdateTimer = 0;
-		}
 
-		function scheduleAutoUpdate() {
-			window.clearTimeout(autoUpdateTimer);
-			autoUpdateTimer = 0;
-			const reference = Math.max(state.lastUpdateAt || 0, lastAutoUpdateAttemptAt);
-			const delay = reference
-				? Math.max(0, UPDATE_INTERVAL - (Date.now() - reference))
-				: UPDATE_INTERVAL;
-			autoUpdateTimer = window.setTimeout(runAutoUpdate, delay);
-		}
-
-		async function runAutoUpdate() {
-			if (!autoUpdateEnabled) return;
-			if (state.loading) {
-				autoUpdateTimer = window.setTimeout(runAutoUpdate, 60 * 1000);
-				return;
-			}
-			lastAutoUpdateAttemptAt = Date.now();
-			if (!state.isLogin || !state.token) {
-				const authenticated = await ensureSessionForLazyRequest();
-				if (!authenticated) {
-					scheduleAutoUpdate();
-					return;
-				}
-			}
-			await loadActivities(true);
-			if (autoUpdateEnabled) scheduleAutoUpdate();
-		}
-
-		function startAutoUpdate() {
-			autoUpdateEnabled = true;
-			scheduleAutoUpdate();
-		}
-
-		async function updateActivitiesFromUser() {
-			if (state.loading) return;
-			const now = Date.now();
-			if (lastManualRefreshAt && now - lastManualRefreshAt < 20 * 1000) {
-				window.alert("请慢点刷新！活动列表已有本地缓存，频繁刷新会增加服务器压力");
-			}
-			lastManualRefreshAt = now;
-			if (!state.isLogin || !state.token) {
-				if (!rememberedCredentials()) {
-					showLogin("请登录后更新活动");
-					return;
-				}
-				applyRememberedLoginForm();
-				const success = await loginWithForm({ loadAfterLogin: false });
-				if (!success || !state.isLogin) {
-					toast("登录失败，未能更新活动");
-					return;
-				}
-			}
-			state.announcementErrors.clear();
-			await loadActivities(true);
-			if (state.isLogin && state.token) {
-				lastAutoUpdateAttemptAt = Date.now();
-				scheduleAutoUpdate();
-			} else {
-				stopAutoUpdate();
-			}
-		}
 		elements.refreshButton.addEventListener("click", updateActivitiesFromUser);
 		elements.expandAllButton.addEventListener("click", expandAllActivities);
 		elements.collapseAllButton.addEventListener("click", collapseAllActivities);
@@ -6555,6 +7471,27 @@
 
 		elements.openFilterButton.addEventListener("click", openFilterDialog);
 		elements.closeFilterButton.addEventListener("click", closeFilterDialog);
+		document.querySelectorAll("[data-dictionary-tip]").forEach((button) => {
+			button.addEventListener("click", (event) => {
+				event.preventDefault();
+				event.stopPropagation();
+				toggleDictionaryTooltip(button);
+			});
+		});
+		document.addEventListener("click", (event) => {
+			if (
+				!event.target.closest("[data-dictionary-tip]") &&
+				!elements.dictionaryTooltip.contains(event.target)
+			) hideDictionaryTooltip();
+		});
+		window.addEventListener("resize", hideDictionaryTooltip);
+		window.addEventListener("scroll", hideDictionaryTooltip, { passive: true });
+		elements.filterDialog.addEventListener("scroll", (event) => {
+			if (!elements.dictionaryTooltip.contains(event.target)) hideDictionaryTooltip();
+		}, true);
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape") hideDictionaryTooltip();
+		});
 		elements.closeEndedButton.addEventListener("click", closeEndedDialog);
 		elements.clearExpiredButton.addEventListener("click", openClearExpiredDialog);
 		elements.closeClearExpiredButton.addEventListener("click", closeClearExpiredDialog);
@@ -6570,65 +7507,23 @@
 			}
 		});
 		elements.directClearExpiredButton.addEventListener("click", clearExpiredActivities);
-		elements.clearExpiredDialog.addEventListener("cancel", (event) => {
-			event.preventDefault();
-			closeClearExpiredDialog();
-		});
-		elements.clearExpiredDialog.addEventListener("click", (event) => {
-			if (event.target === elements.clearExpiredDialog) closeClearExpiredDialog();
-		});
+		bindDialogDismiss(elements.clearExpiredDialog, closeClearExpiredDialog);
 		elements.closeOfficialButton.addEventListener("click", closeOfficialDialog);
-		elements.filterDialog.addEventListener("cancel", (event) => {
-			event.preventDefault();
-			closeFilterDialog();
-		});
-		elements.endedDialog.addEventListener("cancel", (event) => {
-			event.preventDefault();
-			closeEndedDialog();
-		});
-		elements.officialDialog.addEventListener("cancel", (event) => {
-			event.preventDefault();
-			closeOfficialDialog();
-		});
-		elements.attachmentDialog.addEventListener("cancel", (event) => {
-			event.preventDefault();
-			closeAttachmentPreview();
-		});
-		elements.endedDialog.addEventListener("click", (event) => {
-			if (event.target === elements.endedDialog) closeEndedDialog();
-		});
-		elements.officialDialog.addEventListener("click", (event) => {
-			if (event.target === elements.officialDialog) closeOfficialDialog();
-		});
+		bindDialogDismiss(elements.endedDialog, closeEndedDialog);
+		bindDialogDismiss(elements.officialDialog, closeOfficialDialog);
 		elements.officialOptions.addEventListener("click", (event) => {
 			const button = event.target.closest("[data-action='official-page']");
 			if (!button) return;
 			openOfficialActivityPage(button.dataset.id, button.dataset.page);
 		});
+		elements.closeCalendarButton.addEventListener("click", closeCalendarDialog);
+		bindDialogDismiss(elements.calendarDialog, closeCalendarDialog);
+		document.querySelectorAll('input[name="calendarAlarmMode"]').forEach((input) => {
+			input.addEventListener("change", syncCalendarAlarmControls);
+		});
+		elements.calendarCustomEnabled.addEventListener("change", syncCalendarAlarmControls);
+		elements.exportCalendarButton.addEventListener("click", exportSelectedActivityCalendar);
 
-		function handleActivityAction(button, refreshEnded = false) {
-			switch (button.dataset.action) {
-				case "favorite":
-					toggleFavorite(button.dataset.id);
-					if (refreshEnded) renderEndedDialog();
-					break;
-				case "open-official":
-					openOfficialActivityDialog(button.dataset.id);
-					break;
-				case "preview-attachment":
-					openAttachmentPreview(button);
-					break;
-				case "reset":
-					resetFilters();
-					break;
-				case "retry":
-					loadActivities(true);
-					break;
-				case "open-ended":
-					openEndedDialog();
-					break;
-			}
-		}
 
 		elements.endedDialogBody.addEventListener("click", (event) => {
 			const button = event.target.closest("[data-action]");
@@ -6668,9 +7563,7 @@
 				closeFilterDialog();
 			}
 		});
-		elements.filterDialog.addEventListener("click", (event) => {
-			if (event.target === elements.filterDialog) closeFilterDialog();
-		});
+		bindDialogDismiss(elements.filterDialog, closeFilterDialog);
 		elements.manualRestrictionDetails.addEventListener("toggle", () => {
 			if (elements.manualRestrictionDetails.open) renderManualRestrictionOptions();
 		});
@@ -6679,7 +7572,7 @@
 		});
 		elements.filterStatus.addEventListener("change", syncDialogOneClickCheckbox);
 		elements.categoryOptions.addEventListener("change", syncDialogOneClickCheckbox);
-		document.querySelectorAll('input[name="capacityFilter"],input[name="supplementFilter"],input[name="eligibilityFilter"],input[name="durationFilter"]').forEach((input) => {
+		document.querySelectorAll('input[name="capacityFilter"],input[name="textCategoryFilter"],input[name="eligibilityFilter"],input[name="durationFilter"]').forEach((input) => {
 			input.addEventListener("change", syncDialogOneClickCheckbox);
 		});
 		elements.filterOneClick.addEventListener("change", () => {
@@ -6758,9 +7651,7 @@
 
 		elements.closeAttachmentButton.addEventListener("click", closeAttachmentPreview);
 		elements.closeAttachmentFooterButton.addEventListener("click", closeAttachmentPreview);
-		elements.attachmentDialog.addEventListener("click", (event) => {
-			if (event.target === elements.attachmentDialog) closeAttachmentPreview();
-		});
+		bindDialogDismiss(elements.attachmentDialog, closeAttachmentPreview);
 		document.addEventListener("click", (event) => {
 			const link = event.target.closest("[data-qq-group]");
 			if (!link || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return;
@@ -6772,9 +7663,6 @@
 			);
 		});
 
-		function updateBackToTopVisibility() {
-			elements.backToTopButton.hidden = window.scrollY < window.innerHeight * 0.6;
-		}
 
 		elements.backToTopButton.addEventListener("click", () => {
 			const startY = window.scrollY;
@@ -6800,28 +7688,6 @@
 			if (state.isLogin && state.activities.length === 0) loadActivities();
 		});
 
-		async function boot() {
-			applyRememberedLoginForm();
-			const cachedPreview = readLatestActivityCache();
-			if (cachedPreview) {
-				showCachedActivityPreview(cachedPreview);
-				return;
-			}
-			const savedToken = readStoredToken();
-			if (savedToken && rememberedLoginEnabled()) {
-				state.token = savedToken;
-				try {
-					const entered = await enterApp();
-					if (!entered) showLogin("登录已失效，请重新登录");
-				} catch {
-					showLogin("无法恢复上次登录，请重新登录");
-				}
-			} else if (rememberedCredentials()) {
-				await loginWithForm();
-			} else {
-				showLogin();
-			}
-		}
 
 		loadCachedIcs();
 		startTextSpacingNormalization();
